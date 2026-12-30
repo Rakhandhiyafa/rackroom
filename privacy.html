@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy: RackRoom</title>
+<meta name="description" content="What RackRoom stores, where, for how long, and how to delete it.">
+<meta name="theme-color" content="#0a0f16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Crect x='6' y='8' width='20' height='6' rx='1.5' fill='%231d2a3a'/%3E%3Crect x='6' y='18' width='20' height='6' rx='1.5' fill='%231d2a3a'/%3E%3Ccircle cx='10' cy='11' r='1.6' fill='%233ddc84'/%3E%3Ccircle cx='10' cy='21' r='1.6' fill='%23ffb13d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="rackroom"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="2" width="18" height="7" rx="1.6"/><rect x="1" y="11" width="18" height="7" rx="1.6"/><circle cx="4.8" cy="5.5" r="1.5"/><circle cx="4.8" cy="14.5" r="1.5"/></svg>rack<b>room</b></a>
+    <span class="by">Built by Rkhnn</span>
+    <div class="seg" id="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+    <a class="btn primary" href="play.html" data-i="play">Play</a>
+  </div>
+</header>
+
+<main id="main" class="wrap doc">
+  <h1 data-i="h">What RackRoom knows about you</h1>
+  <p class="lead" data-i="lead">You can play without an account. Your progress then stays in your own browser. At most, the game counts which labs were opened and finished, without your name.</p>
+
+  <p class="off" id="cloudOff" data-i="off">Accounts and counting are switched off on this site right now, so only the parts about your browser and the fonts apply.</p>
+
+  <h2 data-i="h1">In your browser</h2>
+  <p data-i="p1">Finished labs, XP, exam times, your language and the state of unfinished labs are kept in this browser's own storage. Clearing the site data removes them. The commands you type are never sent anywhere.</p>
+
+  <h2 data-i="h2">When you play without signing in</h2>
+  <p data-i="p2">To see which labs help and which ones people give up on, the game counts labs. Your browser gets a random number, and the server stores that number with the labs you opened or finished, when, and the language you use. No name, and nothing that recognises your device.</p>
+  <p data-i="p2b">You can switch this off in the game: open <b>Account</b> and untick “Count which labs this browser opens”. What was counted for this browser is then deleted. The game also respects “Do Not Track” and Global Privacy Control. Numbers that have not been seen for 12 months are deleted.</p>
+
+  <h2 data-i="h3">When you sign in</h2>
+  <p data-i="p3">Signing in goes through GitHub or Google. They pass on your name, email address, username and profile picture address; RackRoom never sees your password. With it, the server stores your progress: finished labs, XP, exam times and your best shift, plus the labs you opened.</p>
+  <p data-i="p3b">The login service also keeps technical sign-in records, such as the time, IP address and browser type. They are there to keep accounts safe.</p>
+
+  <h2 data-i="h4">Who can see it</h2>
+  <p data-i="p4">Only the maker of RackRoom, Rkhnn, who uses it to see who tries the game and how far they get. It is not sold, not shared for advertising, and there are no ads or trackers.</p>
+  <p><span data-i="p4b">These companies run the technical side: Supabase (login and database), GitHub (hosting) and Google (fonts). Each of them receives your IP address when your browser loads something from it.</span> <span id="region" hidden></span></p>
+
+  <h2 data-i="h5">Seeing, moving and deleting it</h2>
+  <ul>
+    <li data-i="l1"><b>Delete everything:</b> in the game, open Account and choose Delete account. Your name, email, progress and counted labs are removed from the server at once. Technical records and backups of the service can last a little longer.</li>
+    <li data-i="l2"><b>Take it with you:</b> in the lab list, Backup downloads your progress as a file.</li>
+    <li data-i="l3"><b>Keep playing without an account:</b> sign out, and your progress stays in this browser.</li>
+  </ul>
+  <p id="contact" hidden><span data-i="c">Questions, or something you want corrected? Write to</span> <a id="mail"></a>.</p>
+  <p class="small" data-i="date">Last changed on 30 December 2026.</p>
+</main>
+<script src="js/config.js"></script>
+<script src="js/page-lang.js"></script>
+<script src="js/privacy.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin: RackRoom</title>
+<meta name="description" content="Who plays RackRoom and where they stop.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0f16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Crect x='6' y='8' width='20' height='6' rx='1.5' fill='%231d2a3a'/%3E%3Crect x='6' y='18' width='20' height='6' rx='1.5' fill='%231d2a3a'/%3E%3Ccircle cx='10' cy='11' r='1.6' fill='%233ddc84'/%3E%3Ccircle cx='10' cy='21' r='1.6' fill='%23ffb13d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="rackroom"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="2" width="18" height="7" rx="1.6"/><rect x="1" y="11" width="18" height="7" rx="1.6"/><circle cx="4.8" cy="5.5" r="1.5"/><circle cx="4.8" cy="14.5" r="1.5"/></svg>rack<b>room</b></a>
+    <span class="by">Built by Rkhnn</span>
+    <div class="seg" id="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+    <a class="btn primary" href="play.html" data-i="play">Play</a>
+  </div>
+</header>
+
+<main id="main" class="wrap adm">
+  <div class="adm-h"><h1 data-i="h">Who is playing</h1><button class="btn" id="reload" type="button" data-i="reload" hidden>Refresh</button></div>
+  <div id="gate"><p class="lead" id="msg" role="status"></p><div class="cta" id="login"></div></div>
+  <div id="data" hidden>
+    <dl class="nums" id="nums"></dl>
+
+    <section>
+      <h2 data-i="h_days">New players per day</h2>
+      <p class="small" data-i="s_days">The last 30 days, counted per browser, with and without an account.</p>
+      <div class="days" id="days"></div>
+      <details><summary data-i="as_table">Show as a table</summary><div class="scroll"><table><thead><tr><th data-i="day">Day</th><th class="n" data-i="newp">New players</th></tr></thead><tbody id="daysT"></tbody></table></div></details>
+    </section>
+
+    <section>
+      <h2 data-i="h_labs">Where people stop</h2>
+      <p class="small" data-i="s_labs">Labs that were opened but not finished come first.</p>
+      <div class="scroll"><table><thead><tr><th data-i="lab">Lab</th><th class="n" data-i="opened">Opened</th><th class="n" data-i="finished">Finished</th><th data-i="rate">Finished, in percent</th></tr></thead><tbody id="labs"></tbody></table></div>
+    </section>
+
+    <section>
+      <h2 data-i="h_users">Accounts</h2>
+      <label class="find"><span data-i="find">Find by name or email</span><input id="find" type="search" autocomplete="off" spellcheck="false"></label>
+      <div class="scroll"><table><thead><tr><th data-i="player">Player</th><th data-i="via">Signed in with</th><th data-i="joined">Joined</th><th data-i="seen">Last seen</th><th class="n" data-i="labs">Labs</th><th class="n">XP</th><th data-i="last">Last lab</th></tr></thead><tbody id="users"></tbody></table></div>
+      <p class="small" id="none" hidden></p>
+    </section>
+    <p class="small" data-i="honest">Progress is reported by the player's own browser, so someone technical can fake it. Use it to see how people get on, not as proof.</p>
+  </div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/page-lang.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

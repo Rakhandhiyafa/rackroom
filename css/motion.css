@@ -1,0 +1,53 @@
+/* ============================================================================
+   rackroom — movement inside the game, and layouts for tablets, short and very
+   wide screens. Base layout is in style.css. Reduced motion is handled there.
+============================================================================ */
+:root{ --out:cubic-bezier(.16,1,.3,1); }
+
+/* a new lab opens */
+.enter .brief, .enter #objBox, .enter .lab-actions{ animation:fromLeft .5s var(--out) both; } .enter #objBox{ animation-delay:.06s; } .enter .lab-actions{ animation-delay:.12s; }
+.enter .device{ animation:rackIn .55s var(--out) both .1s; } .enter .device:nth-child(2){ animation-delay:.17s; } .enter .device:nth-child(3){ animation-delay:.24s; } .enter .device:nth-child(n+4){ animation-delay:.3s; }
+.enter #topoBase .tl{ animation:linkOn .7s ease-out both; } .enter #topoBase .tn{ animation:fade .4s both .1s; }
+@keyframes fromLeft{ from{ opacity:0; transform:translateX(-14px); } } @keyframes rackIn{ from{ opacity:0; transform:translateX(26px); } } @keyframes fade{ from{ opacity:0; } } @keyframes linkOn{ from{ opacity:0; stroke-width:7; } }
+
+/* what the last command changed */
+.chip.fresh{ animation:chipOn .8s var(--out); } @keyframes chipOn{ 0%{ background:var(--ink); color:var(--bg); border-color:var(--ink); } }
+.st.fresh{ animation:fade .5s; } .st.fresh .d{ animation:lit .8s var(--out); }
+.tl.fresh{ animation:linkOn .8s var(--out); }
+.obj .ot{ transition:color .4s; } .obj.fresh{ animation:sweep .9s var(--out); border-radius:4px; } @keyframes sweep{ 0%{ background:linear-gradient(90deg,rgba(61,220,132,.24),transparent) no-repeat 0 0/0% 100%; } 100%{ background:linear-gradient(90deg,rgba(61,220,132,0),transparent) no-repeat 0 0/100% 100%; } }
+.obj.fresh .box svg{ stroke-dasharray:16; animation:tick .45s .08s var(--out) both; } @keyframes tick{ from{ stroke-dashoffset:16; } to{ stroke-dashoffset:0; } }
+.line.goal{ animation:goalIn .5s var(--out); } @keyframes goalIn{ from{ clip-path:inset(0 100% 0 0); } to{ clip-path:inset(0); } }
+.xp-fly{ position:fixed; left:0; top:0; z-index:80; pointer-events:none; font:700 14px var(--mono); color:var(--green); white-space:nowrap; } #xp{ transition:color .4s; } #xp.bump{ animation:bump .6s var(--out); } @keyframes bump{ 0%{ color:var(--green); transform:scale(1.35); } 100%{ transform:none; } }
+
+/* finished: the report prints itself */
+.summary{ animation:report .7s var(--out); } @keyframes report{ from{ clip-path:inset(0 0 100% 0); } to{ clip-path:inset(0); } }
+.summary .sc{ animation:fromLeft .5s var(--out) both .2s; } .summary .sc:nth-child(2){ animation-delay:.27s; } .summary .sc:nth-child(3){ animation-delay:.34s; } .summary .sc:nth-child(4){ animation-delay:.41s; }
+
+/* dialogs and the lab map */
+dialog{ opacity:0; transform:translateY(14px); transition:opacity .18s,transform .18s,overlay .18s allow-discrete,display .18s allow-discrete; } dialog[open]{ opacity:1; transform:none; transition-duration:.32s; transition-timing-function:var(--out); }
+dialog::backdrop{ opacity:0; transition:opacity .22s,overlay .22s allow-discrete,display .22s allow-discrete; } dialog[open]::backdrop{ opacity:1; }
+@starting-style{ dialog[open]{ opacity:0; transform:translateY(14px); } dialog[open]::backdrop{ opacity:0; } }
+#mapDlg[open] .track{ animation:rackIn .5s var(--out) both; } #mapDlg[open] .track:nth-child(2){ animation-delay:.05s; } #mapDlg[open] .track:nth-child(3){ animation-delay:.1s; } #mapDlg[open] .track:nth-child(4){ animation-delay:.15s; }
+#mapDlg[open] .track .prog > i{ transform-origin:left; animation:fill .9s var(--out) .15s both; } @keyframes fill{ from{ transform:scaleX(0); } }
+
+/* controls */
+.btn:active, .icon-btn:active, .picker:active, .key:active{ transform:scale(.97); } .btn,.icon-btn,.picker,.key{ transition:background .15s,border-color .15s,color .15s,transform .15s var(--out); }
+.lab:hover .nm{ color:var(--white); } #terminal:focus-within{ box-shadow:inset 0 1px 0 var(--green-dim); }
+.pagerbar .late{ animation:pulse 1s steps(2) infinite; }
+
+/* phones: panes slide from the side they live on */
+@media (max-width:980px){
+  .stage{ overflow:hidden; } .stage[data-pane=left] .left{ animation:paneL .3s var(--out); } .stage[data-pane=right] .right{ animation:paneR .3s var(--out); } @keyframes paneL{ from{ transform:translateX(-28px); opacity:.3; } } @keyframes paneR{ from{ transform:translateX(28px); opacity:.3; } }
+  .mobtabs button{ position:relative; border-bottom:0; } .mobtabs button::after{ content:""; position:absolute; inset:auto 18% 0; height:2px; background:var(--cyan); transform:scaleX(0); transition:transform .3s var(--out); } .mobtabs button[aria-pressed=true]::after{ transform:none; }
+}
+/* phones held sideways: give the height to the terminal */
+@media (max-width:980px) and (max-height:480px){ header{ min-height:44px; padding:3px 12px; } .picker,.seg button{ min-height:36px; } .mobtabs button{ min-height:36px; } #terminal{ padding:6px 12px; } .keybar{ padding:4px 10px; } .key{ height:36px; } }
+/* tablets held upright: mission or rack above, terminal always below (isSplit in js/ui.js uses the same query) */
+@media (min-width:700px) and (max-width:980px) and (min-height:760px){
+  .stage{ flex-direction:column; } .stage .center{ display:flex; order:2; flex:1 1 58%; border-top:1px solid var(--edge); } .stage .left, .stage .right{ flex:0 1 auto; max-height:42%; } .stage[data-pane=center] .left{ display:flex; }
+  .mobtabs [data-pane=center], #openTerm{ display:none; } .stage .left{ display:none; } .stage[data-pane=left] .left, .stage[data-pane=center] .left{ display:grid; grid-template-columns:1fr 1fr; align-content:start; } .left .pagerbar{ grid-column:1/-1; } .left .brief{ grid-row:span 2; border-right:1px solid var(--line-soft); }
+  .stage[data-pane=right] .right{ display:grid; grid-template-columns:1fr 1.2fr; align-content:start; } .right .block:last-child{ grid-column:1/-1; } .right .legend{ grid-template-columns:auto 1fr auto 1fr; }
+}
+/* large monitors */
+@media (min-width:1700px){ .left{ width:430px; flex-basis:430px; } .right{ width:390px; flex-basis:390px; } #terminal, #cmd, #ed-area{ font-size:15px; } #terminal{ padding:20px 26px 14px; } .brief h2{ font-size:21px; } .brief p, .obj .txt{ font-size:14.5px; } .block{ padding:20px 22px; } #topo{ max-width:340px; } .device .nm{ font-size:13.5px; } .chip{ font-size:12px; } }
+.brand a{ display:flex; align-items:center; gap:9px; padding:8px 0; }

@@ -1,0 +1,17 @@
+{
+  "id": "./play.html",
+  "name": "RackRoom",
+  "short_name": "RackRoom",
+  "description": "Learn Linux, networking, security and DevOps by typing the real commands.",
+  "start_url": "./play.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f16",
+  "theme_color": "#0a0f16",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

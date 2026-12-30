@@ -1,0 +1,13 @@
+PASS  BUG 1  index.html only references files that exist
+FAIL  BUG 2  VLAN lab: "interface" is accepted straight from config-vlan → "lab not completable"
+FAIL  BUG 3  restarting a lab does not farm XP → {"xp":7625,"expected":200}
+FAIL  BUG 4a empty grep is not evidence (nginx log) → "objective ticked"
+FAIL  BUG 4b empty grep is not evidence (auth log) → "objective ticked"
+FAIL  BUG 4c listing an empty ruleset is not a review → "objective ticked"
+FAIL  BUG 4d verify needs a listing made after the block → "objective ticked"
+FAIL  BUG 5  opened hints do not carry over to the next lab → false
+FAIL  BUG 6a pipes filter output → "Oct  4 03:02:11 web-01 sshd[1803]: Accepted publickey for op"
+FAIL  BUG 6b && runs the second command → "second command ignored"
+FAIL  BUG 6c > writes a file → "no file"
+
+1 passed, 10 failed

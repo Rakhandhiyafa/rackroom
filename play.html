@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>rackroom — datacenter ops simulator</title>
+<meta name="description" content="Learn Linux, Cisco, Docker, Kubernetes and incident response by typing the real commands.">
+<meta name="theme-color" content="#0a0f16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RackRoom: the server room is yours">
+<meta property="og:description" content="Real Linux, Cisco, Docker and Prometheus commands in a simulated server room. Free, in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Crect x='6' y='8' width='20' height='6' rx='1.5' fill='%231d2a3a'/%3E%3Crect x='6' y='18' width='20' height='6' rx='1.5' fill='%231d2a3a'/%3E%3Ccircle cx='10' cy='11' r='1.6' fill='%233ddc84'/%3E%3Ccircle cx='10' cy='21' r='1.6' fill='%23ffb13d'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1><a href="index.html" aria-label="rackroom"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="2" width="18" height="7" rx="1.6"/><rect x="1" y="11" width="18" height="7" rx="1.6"/><circle cx="4.8" cy="5.5" r="1.5"/><circle cx="4.8" cy="14.5" r="1.5"/></svg><span>rack<b>room</b></span></a></h1>
+    </div>
+    <button class="picker" id="mapBtn" type="button" aria-haspopup="dialog">
+      <span class="picker-k" data-t="labs">Labs</span>
+      <span class="picker-t" id="mapBtnTitle"></span>
+      <span class="picker-n" id="mapBtnCount"></span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+    </button>
+    <div class="modes">
+      <button class="icon-btn" id="pagerBtn" type="button" aria-pressed="false" data-t="pager">Pager duty</button>
+      <button class="icon-btn" id="sandboxBtn" type="button" aria-pressed="false" data-t="sandbox">Sandbox</button>
+    </div>
+    <div class="hdr-spacer"></div>
+    <div class="seg" id="langSeg" role="group" data-t-label="language" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+    <button class="icon-btn acc-btn" id="accBtn" type="button" hidden>Sign in</button>
+    <div class="stat"><span class="k">XP</span><span class="v" id="xp">0</span></div>
+    <div class="stat hide-sm" id="rankStat"><span class="k" data-t="rank">Rank</span><span class="v rank" id="rank">Intern</span><span class="to-next" id="rankBar"><i></i></span></div>
+  </header>
+
+  <nav class="mobtabs">
+    <button type="button" data-pane="left" aria-pressed="false" data-t="mission">Mission</button>
+    <button type="button" data-pane="center" aria-pressed="true" data-t="terminal">Terminal</button>
+    <button type="button" data-pane="right" aria-pressed="false" data-t="rack">Rack</button>
+  </nav>
+
+  <div class="stage" id="stage" data-pane="center">
+    <aside class="col left" id="leftPane">
+      <div class="pagerbar" id="pagerBar" hidden>
+        <div><span class="k" data-t="pg_sla">SLA</span><span class="clock" id="pagerClock" role="timer">4:00</span></div>
+        <div><span class="k" data-t="pg_score">Score</span><span class="v" id="pagerScore">0</span></div>
+        <span class="inc" id="pagerInc"></span>
+      </div>
+      <div class="block brief" id="briefBox">
+        <div class="brief-h"><h2 id="mTitle"></h2><span class="role-badge" id="mRole"></span></div>
+        <div id="mBrief"></div>
+      </div>
+      <div class="block" id="objBox">
+        <h3 class="block-title"><span data-t="objectives">Objectives</span><span class="count" id="objCount"></span></h3>
+        <div class="prog"><i id="progBar"></i></div>
+        <ol id="objList"></ol>
+      </div>
+      <div class="block lab-actions">
+        <button class="btn primary only-narrow" id="openTerm" type="button" data-t="open_term">Open terminal</button>
+        <button class="btn" id="restartBtn" type="button">Restart lab</button>
+        <button class="btn primary" id="nextBtn" type="button" disabled>Next lab</button>
+      </div>
+    </aside>
+
+    <main class="col center">
+      <div class="term-top">
+        <div class="lights" aria-hidden="true"><i class="l-r"></i><i class="l-y"></i><i class="l-g"></i></div>
+        <span class="who" id="termWho">console</span>
+      </div>
+      <div id="terminal">
+        <div id="output" role="log" aria-live="polite"></div>
+        <div id="inputline">
+          <span class="pr" id="promptSpan"></span><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" data-t-label="term_label" aria-label="terminal input">
+        </div>
+      </div>
+      <div class="keybar" id="keybar" role="group" data-t-label="keys_label" aria-label="Terminal keys"></div>
+
+      <div id="editor">
+        <div class="ed-top" id="edTitle">GNU nano</div>
+        <textarea id="ed-area" spellcheck="false" autocapitalize="off" data-t-label="editor_label" aria-label="editor"></textarea>
+        <div class="ed-status"><span id="edStatus" role="status"></span>
+          <span id="edAsk" hidden><button type="button" id="edYes"><b>Y</b><span data-t="save_yes">Yes</span></button><button type="button" id="edNo"><b>N</b><span data-t="save_no">No</span></button><button type="button" id="edCancel"><b>^C</b><span data-t="cancel">Cancel</span></button></span>
+        </div>
+        <div class="ed-bar">
+          <button type="button" id="edSaveBtn"><b>^O</b>Write Out</button>
+          <button type="button" id="edExitBtn"><b>^X</b>Exit</button>
+          <span><b>^K</b>Cut Line</span>
+        </div>
+      </div>
+    </main>
+
+    <aside class="col right" id="rightPane">
+      <div class="block" id="dashBox" hidden>
+        <h3 class="block-title" data-t="dash_title">Dashboard</h3>
+        <div class="dash" id="dash"></div>
+      </div>
+      <div class="block">
+        <h3 class="block-title" data-t="topology">Topology</h3>
+        <svg id="topo" role="img" viewBox="0 0 270 160"><g id="topoBase"></g><g id="topoPackets"></g></svg>
+      </div>
+      <div class="block">
+        <h3 class="block-title" data-t="rack">Rack</h3>
+        <div class="rack" id="rack"></div>
+      </div>
+      <div class="block">
+        <h3 class="block-title" data-t="shortcuts">Shortcuts</h3>
+        <dl class="legend">
+          <dt>help</dt><dd data-t="k_help">list commands</dd>
+          <dt>hint</dt><dd data-t="k_hint">nudge, then tool, then answer</dd>
+          <dt>objectives</dt><dd data-t="k_obj">reprint goals</dd>
+          <dt>↑ ↓</dt><dd data-t="k_hist">command history</dd>
+          <dt>Tab</dt><dd data-t="k_tab">complete</dd>
+          <dt>| &amp;&amp; &gt;</dt><dd data-t="k_pipe">chain commands</dd>
+        </dl>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="mapDlg" class="wide" aria-labelledby="mapTitle">
+    <div class="dlg-h"><h2 id="mapTitle" data-t="map_title">Labs</h2><span class="dlg-sub" id="mapCount"></span><button class="icon-btn" type="button" data-close data-t="close">Close</button></div>
+    <section class="practice" id="practice" hidden></section>
+    <div class="tracks" id="mapTracks"></div>
+    <div class="dlg-f">
+      <button class="btn only-narrow" id="pagerBtn2" type="button" data-t="pager">Pager duty</button>
+      <button class="btn only-narrow" id="sandboxBtn2" type="button" data-t="sandbox">Sandbox</button>
+      <button class="btn only-narrow" id="accBtn2" type="button" hidden>Sign in</button>
+      <button class="btn" id="bakBtn" type="button" data-t="bak_title">Backup</button>
+      <button class="btn" id="certBtn" type="button" data-t="certificate">Certificate</button>
+      <button class="btn quiet" id="resetAll" type="button" data-t="reset">Reset progress</button>
+    </div>
+  </dialog>
+
+  <dialog id="pagerDlg" aria-labelledby="pgT">
+    <div class="dlg-h"><h2 id="pgT" data-t="pg_title">Pager duty</h2></div>
+    <p data-t="pg_intro1"></p><p data-t="pg_intro2"></p><p class="note" data-t="pg_note"></p>
+    <p class="best" id="pgBest"></p>
+    <div class="dlg-f"><button class="btn" type="button" data-close data-t="cancel">Cancel</button><button class="btn primary" id="pgStart" type="button" data-t="pg_start">Start shift</button></div>
+  </dialog>
+
+  <dialog id="certDlg" class="wide" aria-labelledby="certT">
+    <div class="dlg-h"><h2 id="certT" data-t="cert_title">Certificate</h2><button class="icon-btn" type="button" data-close data-t="close">Close</button></div>
+    <p id="certLock" data-t="cert_lock"></p>
+    <div id="certBody">
+      <label class="field"><span data-t="cert_name">Your name</span><input id="certName" type="text" maxlength="60" autocomplete="off"></label>
+      <canvas id="certCanvas" width="2400" height="1260"></canvas>
+      <p class="note" data-t="cert_note"></p>
+      <div class="dlg-f"><button class="btn" id="certCopy" type="button" data-t="cert_share">Copy post text</button><button class="btn primary" id="certDl" type="button" data-t="cert_dl">Download PNG</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="accDlg" aria-labelledby="accT">
+    <div class="dlg-h"><h2 id="accT" data-t="acc_title">Account</h2><button class="icon-btn" type="button" data-close data-t="close">Close</button></div>
+    <p class="note bad" id="accWhy" role="status" hidden></p>
+    <div id="accOut">
+      <p data-t="acc_p1"></p>
+      <div class="acc-login" id="accLogin"></div>
+      <p class="note"><span data-t="acc_terms"></span> <a href="privacy.html" target="_blank" rel="noopener" data-t="acc_priv">privacy page</a></p>
+    </div>
+    <div id="accIn" hidden>
+      <p class="acc-who"><b id="accName"></b><span id="accMail"></span></p>
+      <p class="acc-state" id="accState" role="status"></p>
+      <p class="note" data-t="acc_what"></p>
+      <div class="dlg-f"><a class="btn" id="accAdmin" href="admin.html" data-t="acc_admin" hidden>Admin page</a><button class="btn quiet" id="accDelete" type="button" data-t="acc_del">Delete account</button><button class="btn" id="accLeave" type="button" data-t="acc_leave">Sign out</button><button class="btn primary" id="accSync" type="button" data-t="acc_sync">Save now</button></div>
+    </div>
+    <div id="accOther" hidden>
+      <p data-t="acc_other"></p>
+      <div class="dlg-f"><button class="btn danger" id="accUse" type="button" data-t="acc_use">Replace it with my account</button><button class="btn primary" id="accKeep" type="button" data-t="acc_keep">Sign out again</button></div>
+    </div>
+    <label class="acc-count"><input type="checkbox" id="accCount" checked><span data-t="acc_count"></span></label>
+  </dialog>
+
+  <dialog id="bakDlg" aria-labelledby="bakT">
+    <div class="dlg-h"><h2 id="bakT" data-t="bak_title">Backup</h2><button class="icon-btn" type="button" data-close data-t="close">Close</button></div>
+    <p data-t="bak_p1"></p><p data-t="bak_p2"></p>
+    <p class="note bak-msg" id="bakMsg" role="status"></p>
+    <div class="dlg-f"><input id="bakFile" type="file" accept=".json,application/json" hidden><button class="btn" id="bakLoad" type="button" data-t="bak_load">Restore from a file</button><button class="btn primary" id="bakSave" type="button" data-t="bak_save">Download backup</button></div>
+  </dialog>
+
+  <dialog id="askDlg" aria-labelledby="askTitle">
+    <div class="dlg-h"><h2 id="askTitle"></h2></div>
+    <p id="askBody"></p>
+    <div class="dlg-f"><button class="btn" id="askCancel" type="button" data-t="cancel">Cancel</button><button class="btn primary" id="askOk" type="button"></button></div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/account.js"></script>
+<script src="js/app.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/labs-extra.js"></script>
+<script src="js/ops.js"></script>
+<script src="js/promql.js"></script>
+<script src="js/net.js"></script>
+<script src="js/labs-series.js"></script>
+<script src="js/i18n-series.js"></script>
+<script src="js/monitor.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/exams.js"></script>
+<script src="js/topology.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/certificate.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/persist.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/embed.js"></script>
+<script src="js/offline.js"></script>
+</body>
+</html>

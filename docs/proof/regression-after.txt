@@ -1,0 +1,13 @@
+PASS  BUG 1  index.html only references files that exist
+PASS  BUG 2  VLAN lab: "interface" is accepted straight from config-vlan
+PASS  BUG 3  restarting a lab does not farm XP
+PASS  BUG 4a empty grep is not evidence (nginx log)
+PASS  BUG 4b empty grep is not evidence (auth log)
+PASS  BUG 4c listing an empty ruleset is not a review
+PASS  BUG 4d verify needs a listing made after the block
+PASS  BUG 5  opened hints do not carry over to the next lab
+PASS  BUG 6a pipes filter output
+PASS  BUG 6b && runs the second command
+PASS  BUG 6c > writes a file
+
+11 passed, 0 failed

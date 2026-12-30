@@ -1,0 +1,36 @@
+/* rackroom design tokens, shared by the game (style.css) and the landing page (landing.css) */
+:root{
+  color-scheme: dark;
+  --bg:        #0a0f16;
+  --panel:     #0f1824;
+  --panel-2:   #0b121b;
+  --raise:     #15202e;
+  --line:      #1d2a3a;
+  --line-soft: #162130;
+  --ink:       #c9d6e3;
+  --ink-dim:   #a3b3c5;
+  --ink-faint: #8596aa;
+  --term-bg:   #070b11;
+  --term-ink:  #c6d3df;
+  --green:     #3ddc84;
+  --green-dim: #1f6b45;
+  --amber:     #ffb13d;
+  --red:       #ff5f6d;
+  --cyan:      #58c7d6;
+  --white:     #eef4fa;
+  --edge:      #33465c;   /* control outlines, 3:1 against panels */
+  --t-sys:     #8bd3ff;   /* career tracks */
+  --t-net:     #b7a6ff;
+  --t-sec:     #ff93a0;
+  --t-dev:     #6ee7b7;
+  --radius:    4px;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --sans: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* moving between the landing page and the game keeps the logo in place */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{ navigation:auto; }
+  .top .logo, .brand h1{ view-transition-name:rackroom-logo; }
+  ::view-transition-old(root){ animation-duration:.16s; } ::view-transition-new(root){ animation-duration:.32s; }
+}

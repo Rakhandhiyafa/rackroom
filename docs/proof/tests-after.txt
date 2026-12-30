@@ -1,0 +1,426 @@
+=== regression ===
+PASS  BUG 1  index.html only references files that exist
+PASS  BUG 2  VLAN lab: "interface" is accepted straight from config-vlan
+PASS  BUG 3  restarting a lab does not farm XP
+PASS  BUG 4a empty grep is not evidence (nginx log)
+PASS  BUG 4b empty grep is not evidence (auth log)
+PASS  BUG 4c listing an empty ruleset is not a review
+PASS  BUG 4d verify needs a listing made after the block
+PASS  BUG 5  opened hints do not carry over to the next lab
+PASS  BUG 6a pipes filter output
+PASS  BUG 6b && runs the second command
+PASS  BUG 6c > writes a file
+
+11 passed, 0 failed
+
+=== labs ===
+PASS  every lab has a solution script
+PASS  orientation: starts with no objective met
+PASS  orientation: solution completes it, one summary, correct XP
+PASS  orientation: the printed hints alone are enough to finish
+PASS  netbringup: starts with no objective met
+PASS  netbringup: solution completes it, one summary, correct XP
+PASS  netbringup: the printed hints alone are enough to finish
+PASS  permissions: starts with no objective met
+PASS  permissions: solution completes it, one summary, correct XP
+PASS  permissions: the printed hints alone are enough to finish
+PASS  users: starts with no objective met
+PASS  users: solution completes it, one summary, correct XP
+PASS  users: the printed hints alone are enough to finish
+PASS  service: starts with no objective met
+PASS  service: solution completes it, one summary, correct XP
+PASS  service: the printed hints alone are enough to finish
+PASS  diskfull: starts with no objective met
+PASS  diskfull: solution completes it, one summary, correct XP
+PASS  diskfull: the printed hints alone are enough to finish
+PASS  backup: starts with no objective met
+PASS  backup: solution completes it, one summary, correct XP
+PASS  backup: the printed hints alone are enough to finish
+PASS  slow: starts with no objective met
+PASS  slow: solution completes it, one summary, correct XP
+PASS  slow: the printed hints alone are enough to finish
+PASS  router: starts with no objective met
+PASS  router: solution completes it, one summary, correct XP
+PASS  router: the printed hints alone are enough to finish
+PASS  staticroute: starts with no objective met
+PASS  staticroute: solution completes it, one summary, correct XP
+PASS  staticroute: the printed hints alone are enough to finish
+PASS  vlans: starts with no objective met
+PASS  vlans: solution completes it, one summary, correct XP
+PASS  vlans: the printed hints alone are enough to finish
+PASS  intervlan: starts with no objective met
+PASS  intervlan: solution completes it, one summary, correct XP
+PASS  intervlan: the printed hints alone are enough to finish
+PASS  acl: starts with no objective met
+PASS  acl: solution completes it, one summary, correct XP
+PASS  acl: the printed hints alone are enough to finish
+PASS  dhcpnat: starts with no objective met
+PASS  dhcpnat: solution completes it, one summary, correct XP
+PASS  dhcpnat: the printed hints alone are enough to finish
+PASS  ospf: starts with no objective met
+PASS  ospf: solution completes it, one summary, correct XP
+PASS  ospf: the printed hints alone are enough to finish
+PASS  netdebug: starts with no objective met
+PASS  netdebug: solution completes it, one summary, correct XP
+PASS  netdebug: the printed hints alone are enough to finish
+PASS  harden: starts with no objective met
+PASS  harden: solution completes it, one summary, correct XP
+PASS  harden: the printed hints alone are enough to finish
+PASS  iptables: starts with no objective met
+PASS  iptables: solution completes it, one summary, correct XP
+PASS  iptables: the printed hints alone are enough to finish
+PASS  sshkeys: starts with no objective met
+PASS  sshkeys: solution completes it, one summary, correct XP
+PASS  sshkeys: the printed hints alone are enough to finish
+PASS  tls: starts with no objective met
+PASS  tls: solution completes it, one summary, correct XP
+PASS  tls: the printed hints alone are enough to finish
+PASS  fail2ban: starts with no objective met
+PASS  fail2ban: solution completes it, one summary, correct XP
+PASS  fail2ban: the printed hints alone are enough to finish
+PASS  incident: starts with no objective met
+PASS  incident: solution completes it, one summary, correct XP
+PASS  incident: the printed hints alone are enough to finish
+PASS  forensics: starts with no objective met
+PASS  forensics: solution completes it, one summary, correct XP
+PASS  forensics: the printed hints alone are enough to finish
+PASS  eradicate: starts with no objective met
+PASS  eradicate: solution completes it, one summary, correct XP
+PASS  eradicate: the printed hints alone are enough to finish
+PASS  deploy: starts with no objective met
+PASS  deploy: solution completes it, one summary, correct XP
+PASS  deploy: the printed hints alone are enough to finish
+PASS  docker: starts with no objective met
+PASS  docker: solution completes it, one summary, correct XP
+PASS  docker: the printed hints alone are enough to finish
+PASS  compose: starts with no objective met
+PASS  compose: solution completes it, one summary, correct XP
+PASS  compose: the printed hints alone are enough to finish
+PASS  gitci: starts with no objective met
+PASS  gitci: solution completes it, one summary, correct XP
+PASS  gitci: the printed hints alone are enough to finish
+PASS  k8s: starts with no objective met
+PASS  k8s: solution completes it, one summary, correct XP
+PASS  k8s: the printed hints alone are enough to finish
+PASS  terraform: starts with no objective met
+PASS  terraform: solution completes it, one summary, correct XP
+PASS  terraform: the printed hints alone are enough to finish
+PASS  monitoring: starts with no objective met
+PASS  monitoring: solution completes it, one summary, correct XP
+PASS  monitoring: the printed hints alone are enough to finish
+PASS  dashboard: starts with no objective met
+PASS  dashboard: solution completes it, one summary, correct XP
+PASS  dashboard: the printed hints alone are enough to finish
+PASS  alerting: starts with no objective met
+PASS  alerting: solution completes it, one summary, correct XP
+PASS  alerting: the printed hints alone are enough to finish
+PASS  oncall: starts with no objective met
+PASS  oncall: solution completes it, one summary, correct XP
+PASS  oncall: the printed hints alone are enough to finish
+PASS  copy: every lab and objective has hints and takeaways in both languages
+      [7775,7775,"NOC Legend",34]
+PASS  playing every lab in one session reaches the top rank and max XP
+
+105 passed, 0 failed
+
+=== shell ===
+PASS  top attacker via grep | awk | sort | uniq -c | sort -rn
+PASS  awk -F: with a numeric condition finds the rogue account
+PASS  evidence counts through a pipe
+PASS  evidence hidden by a pipe does not count
+PASS  evidence sent to /dev/null does not count
+PASS  operators inside quotes are text
+PASS  || runs only after a failure, && only after success
+PASS  syntax errors look like bash
+PASS  sudo does not elevate a redirect, tee does
+PASS  sed -i edits sshd_config and still needs a restart
+PASS  globs expand
+PASS  grep: -v -n -E -c, exit code 1 when nothing matches
+PASS  grep pattern text is escaped, never HTML
+PASS  !! repeats the last command
+PASS  did you mean
+PASS  sudo is still required everywhere
+PASS  default route needs address and link first
+PASS  trunk refused without encapsulation
+PASS  docker push refused before tag, run refused before build
+PASS  iptables DROP before SSH warns
+PASS  IOS: do runs exec commands from config mode
+PASS  IOS: config changed after saving is unsaved again
+PASS  disk: rm of a log held open frees nothing until the service restarts
+PASS  disk: nginx cannot start while the disk is full
+PASS  git: push to main is rejected, wrong fix keeps the pipeline red
+PASS  k8s: old pods keep serving during a bad rollout
+PASS  terraform: anything but yes cancels
+PASS  eradicate: userdel refuses uid 0 without -f
+PASS  nano asks before discarding changes
+PASS  nano closes at once when nothing changed
+PASS  hints: three tiers, the answer costs 10 XP
+PASS  leaving a lab parks it, coming back resumes it
+PASS  save: v1 save is migrated, farmed XP is corrected
+PASS  save: partial progress survives a reload
+PASS  tab completion: command, subcommand, path, after a pipe
+
+35 passed, 0 failed
+
+=== bash ===
+PASS  variables, defaults and quotes
+PASS  the environment knows who and where you are
+PASS  command substitution, old and new, nested
+PASS  arithmetic
+PASS  exit status
+PASS  braces and parameter tools
+PASS  for loop with a pipe and a redirect
+PASS  while with a counter
+PASS  while read
+PASS  if, elif, else
+PASS  here-documents expand, quoted ones do not
+PASS  a loop can be typed over several lines
+PASS  a subshell keeps its changes to itself
+PASS  export, env and one-command variables
+PASS  xargs and printf
+PASS  globs in folders, ? and [ ]
+PASS  symbolic links are followed
+PASS  sed with several commands
+PASS  test reports bad numbers
+PASS  crontab refuses a bad line and keeps the old one
+PASS  names resolve online
+PASS  and not without a network
+PASS  syntax errors read like bash
+PASS  an endless loop is stopped, and the console still works
+PASS  unfinished input asks for more, and Ctrl+C drops it
+PASS  arithmetic never reaches the JavaScript engine
+PASS  variables, aliases and links survive a reload
+PASS  objectives can be met through a loop, once
+PASS  looking inside $( ) is not looking: nothing reached the screen
+PASS  lsof and tcpdump need root to show it all
+PASS  odd input never throws
+
+31 passed, 0 failed
+
+=== modes ===
+PASS  pager nginxdown: broken at the start, fixed by the right command
+PASS  pager ethdown: broken at the start, fixed by the right command
+PASS  pager noroute: broken at the start, fixed by the right command
+PASS  pager disk: broken at the start, fixed by the right command
+PASS  pager brute: broken at the start, fixed by the right command
+PASS  pager fw80: broken at the start, fixed by the right command
+PASS  pager badhop: broken at the start, fixed by the right command
+PASS  pager vlan: broken at the start, fixed by the right command
+PASS  pager ifshut: broken at the start, fixed by the right command
+PASS  pager container: broken at the start, fixed by the right command
+PASS  pager badimage: broken at the start, fixed by the right command
+PASS  a full shift scores, keeps the best, pays no XP
+PASS  pager hints cost points and never reveal XP hints
+PASS  leaving a shift returns to labs cleanly
+PASS  sandbox: four devices, no objectives, no XP
+PASS  the certificate states what the save contains, in both languages
+PASS  certificate unlocks only after a full track and its exam
+PASS  topology draws for every lab and incident
+PASS  the first open objective is marked, Next lab lights up when all are met, and the rank line follows the XP
+      9384 commands
+PASS  no exceptions: odd commands in every lab, both languages  [slow: 8171ms]
+
+20 passed, 0 failed
+
+=== series ===
+PASS  every track is a series, in order
+PASS  permissions: 777 fails, reading as yourself is denied, wrong owner is refused
+PASS  chmod: octal and symbolic modes show up in ls -l and stat
+PASS  users: -G without -a drops the other groups, broad sudo rules do not count
+PASS  users: visudo reports the line of a syntax error
+PASS  service: an edit without daemon-reload keeps the old unit
+PASS  service: SIGTERM is a clean stop, only a crash triggers on-failure
+PASS  service: a missing user ends in 217/USER
+PASS  backup: wrong time is not accepted, a changed copy is reported
+PASS  backup: tar without sudo cannot read .env or write to /backup
+PASS  slow: kill needs rights, the load falls only after the last copy
+PASS  intervlan: no trunk, no ping; address before encapsulation is refused
+PASS  intervlan: wrong VLAN tag breaks only that VLAN
+PASS  acl: order matters, and the invisible deny catches the rest
+PASS  acl: counters move, and the server side is unaffected
+PASS  dhcp: leases skip the reserved range; without NAT nothing comes back
+PASS  dhcp: no pool, no address
+PASS  ospf: no route before, learned routes after, subnet masks refused
+PASS  ospf: a failed link moves the route, both links down cut it off
+PASS  ospf: the shutdown the lab asks for does not undo an objective
+PASS  netdebug: two of three repairs are not enough
+PASS  sshkeys: passwords off without a key locks you out; the edit needs a restart
+PASS  sshkeys: a private key others can read is ignored
+PASS  tls: nginx -t catches errors, a failed reload keeps the old site
+PASS  tls: curl refuses the self-signed certificate until told otherwise
+PASS  fail2ban: without ignoreip the office is banned too
+PASS  compose: the errors Compose really gives
+PASS  compose: a wrong database password is a different error
+PASS  monitoring: the target stays down until the firewall opens, for mon-01 only
+PASS  monitoring: promtool names the mistake, a bad file is not loaded
+PASS  monitoring: PromQL filters, arithmetic and errors
+PASS  alerting: pending first, firing after the wait, a rule without for: is refused
+PASS  alerting: seeing no alert before the drill proves nothing
+PASS  IOS: running-config shows ACL, NAT, DHCP and OSPF, and unsaved changes are noticed
+PASS  player text never becomes HTML in the new tools
+      5406 commands
+PASS  no exceptions: odd input for the new commands, in every new lab  [slow: 4985ms]
+
+36 passed, 0 failed
+
+=== exams ===
+PASS  exam sysadmin: nothing is right at the start, the full repair passes, no XP is paid
+PASS  exam sysadmin: every step is needed
+PASS  exam neteng: nothing is right at the start, the full repair passes, no XP is paid
+PASS  exam neteng: every step is needed
+PASS  exam security: nothing is right at the start, the full repair passes, no XP is paid
+PASS  exam security: every step is needed
+PASS  exam devops: nothing is right at the start, the full repair passes, no XP is paid
+PASS  exam devops: every step is needed
+PASS  no exam gives hints away, in the terminal or in the panel
+PASS  exam copy exists in both languages for every objective
+PASS  certificate needs every lab of a track and its exam
+PASS  an exam survives a reload with its clock, and a pass keeps the best time
+PASS  a backup moves progress and unfinished labs to an empty browser
+PASS  restoring never lowers what is already there
+PASS  a lab you are working on is not replaced by the file
+PASS  damaged and hostile files change nothing
+PASS  text from a restored file is escaped in the rack and the map
+PASS  practice list: hint-heavy and old labs, at most three, never the open one
+PASS  a replay updates the log, and a save from before the log still loads
+
+19 passed, 0 failed
+
+=== persist ===
+PASS  orientation: reload halfway, same servers, then finish
+PASS  netbringup: reload halfway, same servers, then finish
+PASS  deploy: reload halfway, same servers, then finish
+PASS  harden: reload halfway, same servers, then finish
+PASS  iptables: reload halfway, same servers, then finish
+PASS  router: reload halfway, same servers, then finish
+PASS  staticroute: reload halfway, same servers, then finish
+PASS  vlans: reload halfway, same servers, then finish
+PASS  docker: reload halfway, same servers, then finish
+PASS  incident: reload halfway, same servers, then finish
+PASS  forensics: reload halfway, same servers, then finish
+PASS  diskfull: reload halfway, same servers, then finish
+PASS  eradicate: reload halfway, same servers, then finish
+PASS  gitci: reload halfway, same servers, then finish
+PASS  k8s: reload halfway, same servers, then finish
+PASS  terraform: reload halfway, same servers, then finish
+PASS  permissions: reload halfway, same servers, then finish
+PASS  users: reload halfway, same servers, then finish
+PASS  service: reload halfway, same servers, then finish
+PASS  backup: reload halfway, same servers, then finish
+PASS  slow: reload halfway, same servers, then finish
+PASS  intervlan: reload halfway, same servers, then finish
+PASS  acl: reload halfway, same servers, then finish
+PASS  dhcpnat: reload halfway, same servers, then finish
+PASS  ospf: reload halfway, same servers, then finish
+PASS  netdebug: reload halfway, same servers, then finish
+PASS  sshkeys: reload halfway, same servers, then finish
+PASS  tls: reload halfway, same servers, then finish
+PASS  fail2ban: reload halfway, same servers, then finish
+PASS  compose: reload halfway, same servers, then finish
+PASS  monitoring: reload halfway, same servers, then finish
+PASS  alerting: reload halfway, same servers, then finish
+PASS  dashboard: reload halfway, same servers, then finish
+PASS  oncall: reload halfway, same servers, then finish
+PASS  reload after finishing shows the summary with the same numbers
+PASS  labs left halfway are all kept
+PASS  the sandbox survives leaving it and a reload
+PASS  restarting a lab or the sandbox gives clean servers, also after a reload
+PASS  an open editor comes back with the unsaved text
+PASS  pager duty is never saved over a lab
+PASS  damaged, foreign and outdated data is thrown away
+PASS  a snapshot with a broken shape cannot stop the page
+PASS  stored console text is never read as HTML
+PASS  full or blocked storage does not break the game
+PASS  wiping progress removes every stored server
+      largest finished lab: 22.1 KB
+      after 300 long listings: 75.0 KB
+PASS  snapshots stay small  [slow: 1860ms]
+
+46 passed, 0 failed
+
+=== monitor ===
+PASS  rate, increase and an aggregation agree with each other
+PASS  a counter never goes down, and a restarted one gives no negative rate
+PASS  the past is kept: offset, max_over_time and changes see an outage that is over
+PASS  wrong PromQL is refused with a reason
+PASS  odd PromQL never crashes the game  [slow: 2128ms]
+PASS  dashboard: nothing is done at the start, and leaving out one step never finishes it
+PASS  dashboard: a reload in the middle keeps everything
+PASS  oncall: nothing is done at the start, and leaving out one step never finishes it
+PASS  oncall: a reload in the middle keeps everything
+PASS  dashboard: equal queries count, drawing the raw counter does not
+PASS  dashboard: broken files show a message instead of breaking the page
+PASS  oncall: an alert reaches the pager once, stays quiet while silenced, and reports that it is resolved
+PASS  oncall: wrong Alertmanager files and commands are refused with a reason
+PASS  oncall: a silence for the whole alert is not enough, and a silence needs a comment
+PASS  a lab saved before the history existed continues without a restart
+PASS  the last lab of a track leads to its final exam
+
+16 passed, 0 failed
+
+=== offline ===
+PASS  sw.js stores every local file the two pages load, and only files that exist
+PASS  the worker asks for the same fonts as the pages
+PASS  the manifest points at real icons of the stated size
+PASS  the link preview image is a JPEG and both pages get their tags
+PASS  installing removes only our own old copies
+PASS  online, a new version wins and is stored
+PASS  offline, pages, scripts and fonts come from the stored copy
+PASS  a server that never answers does not block the game
+
+8 passed, 0 failed
+
+=== landing ===
+PASS  the console on the landing page prints what the game prints
+PASS  every refusal quoted on the page is a real one
+PASS  the hint example is the real one
+PASS  the roadmap lists every lab, in order, with its real title in both languages
+PASS  every example under "What you'll learn" is what the game answers
+PASS  every logo has a name, its own movement, and an example that names a real lab
+PASS  every text exists in both languages
+PASS  every track button starts at the first lab of its track
+PASS  the deploy workflow publishes everything the two pages load
+PASS  the numbers on the page are the numbers of the game
+PASS  all local links and files exist
+PASS  links open the right lab, sandbox, and leave other progress alone
+PASS  a language chosen on the landing page is a valid save for the game
+PASS  every scene on the page can be solved with its suggested commands, and is not solved before
+PASS  the embedded engine answers free typing, reports clear, and never opens the editor
+PASS  the embedded engine leaves the save and the stored labs alone
+PASS  names typed by a visitor stay text in the network map
+PASS  console line classes do not collide with the boxes around them
+
+18 passed, 0 failed
+
+=== account ===
+PASS  without a config nothing is sent and no button shows
+PASS  signing in goes to the provider with a PKCE challenge, never the secret
+PASS  back from the provider: signed in, saved, the one-time secret removed
+PASS  guest progress and account progress are merged on both sides
+PASS  a second device gets it, and later work travels both ways
+PASS  nothing changed, nothing sent
+PASS  wiping reaches the account and the other device
+PASS  progress after a wipe is kept
+PASS  signing out keeps the progress in the browser
+PASS  someone else's progress is not mixed in
+PASS  replacing it leaves the first account alone
+PASS  offline: play goes on and signing out waits
+PASS  back online it is sent
+PASS  an old session is renewed
+PASS  a session that cannot be renewed ends clearly
+PASS  a wrong code signs nobody in
+PASS  a code nobody asked for is never sent
+PASS  no sign-in from a folder
+PASS  labs are counted once when opened and once when finished
+PASS  switching counting off stops it and deletes what was counted
+PASS  Global Privacy Control is respected
+PASS  deleting the account keeps only the progress in this browser
+PASS  nonsense from the server is dropped
+PASS  every table is closed and every function names its search path
+PASS  the scripts call only functions the database file creates
+PASS  no secret key in the config, and accounts are off until it is filled in
+PASS  privacy and admin pages: every text exists in both languages, files exist
+
+27 passed, 0 failed
+
+TOTAL 372 passed, 0 failed in 9.7s
