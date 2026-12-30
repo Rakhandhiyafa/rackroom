@@ -7,7 +7,7 @@
 ============================================================================ */
 "use strict";
 const ACC={ state:'idle', at:0, last:'', timer:0, busy:null, lab:'', done:null, admin:false };
-const OWNER='rackroom.owner', EPOCH='rackroom.epoch', VISIT='rackroom.visit', NOCOUNT='rackroom.nocount';
+const OWNER='rackroom.owner', EPOCH='rackroom.epoch', VISIT='rackroom.visit';
 const epoch=()=>+Cloud.get(EPOCH)||0;
 /* wiping the progress starts a new epoch, so the old progress cannot come back from the account or another device */
 const accountData=()=>({ v:2, epoch:epoch(), completed:[...world.completed].sort(), awards:world.awards, exams:world.exams, log:world.log, pager:world.pagerBest||null, xp:world.xp });
@@ -38,9 +38,8 @@ function accountTouch(){
   const id=liveId(); if(id&&id!==ACC.lab){ ACC.lab=id; countLab(id,false); } world.completed.forEach(m=>{ if(!ACC.done.has(m)){ ACC.done.add(m); countLab(m,true); } });
   if(Cloud.user()&&ACC.state!=='other'&&!ACC.timer&&canon(accountData())!==ACC.last) ACC.timer=setTimeout(()=>{ ACC.timer=0; syncAccount(); },4000);
 }
-const counting=()=>!Cloud.get(NOCOUNT)&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1';
 function countLab(lab,done){
-  if(!counting()||!(window.crypto&&crypto.randomUUID)) return; let v=Cloud.get(VISIT); if(!v){ v=crypto.randomUUID(); Cloud.put(VISIT,v); }
+  if(!(window.crypto&&crypto.randomUUID)) return; let v=Cloud.get(VISIT); if(!v){ v=crypto.randomUUID(); Cloud.put(VISIT,v); }
   Cloud.rpc('rr_ping',{p_visit:v,p_lab:lab,p_done:done,p_lang:LANG}).catch(()=>{});
 }
 /* wiping while signed in wipes the account too */
@@ -54,7 +53,6 @@ function renderAccount(){
   $('#accOut').hidden=!!me; $('#accIn').hidden=!me||other; $('#accOther').hidden=!other;
   $('#accWhy').textContent=ACC.state==='failed'||ACC.state==='expired'?t('acc_'+ACC.state):Cloud.canSignIn()?'':t('acc_nohere'); $('#accWhy').hidden=!$('#accWhy').textContent; $('#accLogin').hidden=!Cloud.canSignIn(); [...$('#accLogin').children].forEach((b,i)=>{ b.textContent=t('acc_with',{name:Cloud.label(CLOUD.providers[i])}); });
   if(me){ $('#accName').textContent=me.name; $('#accMail').textContent=me.email; const st=$('#accState'); st.className='acc-state '+ACC.state; st.textContent=t({busy:'acc_busy',ok:'acc_ok',offline:'acc_offline',error:'acc_error'}[ACC.state]||'acc_busy',{time:new Date(ACC.at).toLocaleTimeString(LANG==='id'?'id-ID':'en-GB',{hour:'2-digit',minute:'2-digit'})}); $('#accAdmin').hidden=!ACC.admin; }
-  $('#accCount').checked=!Cloud.get(NOCOUNT);
 }
 function openAccount(){ $('#mapDlg').close(); renderAccount(); $('#accDlg').showModal(); }
 async function leaveAccount(){
@@ -69,7 +67,6 @@ function wireAccount(){
   /* the progress here belongs to another account: replace it, or sign out again */
   $('#accUse').onclick=()=>{ wipeProgress(); [OWNER,EPOCH,VISIT].forEach(k=>Cloud.put(k,null)); save(); loadMission(0); ACC.done=new Set(); accountState('idle'); syncAccount(); };
   $('#accKeep').onclick=()=>leaveAccount().then(()=>$('#accDlg').close());
-  $('#accCount').onchange=e=>{ const v=Cloud.get(VISIT); if(e.target.checked) Cloud.put(NOCOUNT,null); else{ Cloud.put(NOCOUNT,'1'); Cloud.put(VISIT,null); if(v) Cloud.rpc('rr_forget',{p_visit:v}).catch(()=>{}); } };
 }
 /* at the end of boot(): never in the hidden frame of the landing page, which has no boot */
 async function bootAccount(){

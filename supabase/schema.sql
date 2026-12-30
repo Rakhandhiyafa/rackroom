@@ -86,7 +86,7 @@ begin
   on conflict (visit, lab) do update set done_at = coalesce(l.done_at, excluded.done_at);
 end $$;
 
--- forget this browser: used when someone switches counting off
+-- forget one browser; the game does not offer this, it is here for a request by email
 create or replace function public.rr_forget(p_visit uuid) returns void
 language sql security definer set search_path = '' as $$
   delete from public.rr_visits v where v.id = p_visit and (v.user_id is null or v.user_id = auth.uid());

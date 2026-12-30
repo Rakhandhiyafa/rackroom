@@ -77,7 +77,7 @@ function restoreSnap(id){
 }
 /* play.html#<lab id>, #exam-<track>, #sandbox and #pager come from the landing page. The hash is used once, so a reload resumes normally. */
 function takeLink(){
-  const id=(location.hash||'').slice(1); if(!id) return null;
+  const id=(location.hash||'').slice(1)||Cloud.goto(); if(!id) return null;
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
   return id;
 }

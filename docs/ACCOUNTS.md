@@ -171,7 +171,7 @@ insert into public.rr_admins select id from auth.users where email = 'emailmu@ex
 ## Yang perlu kamu tahu
 
 - **Yang tersimpan di akun**: lab yang selesai, XP, ujian, dan shift terbaik. Lab yang belum selesai tetap di browser asalnya.
-- **Pemain tanpa akun** dihitung per browser dengan nomor acak, dan bisa mematikannya.
+- **Pemain tanpa akun** dihitung per browser dengan nomor acak. Satu orang di HP dan laptop terhitung dua.
 - **Progres bisa dipalsukan** oleh orang yang paham teknis. Jangan jadikan bukti resmi.
 - **Paket gratis Supabase** berhenti sementara setelah seminggu tanpa aktivitas. Game tetap jalan dan progres menunggu di browser. Batasnya 50.000 pemain aktif per bulan dan database 500 MB.
 - **Kamu menyimpan nama dan email orang.** Kesesuaiannya dengan UU Pelindungan Data Pribadi belum diperiksa pasal demi pasal.

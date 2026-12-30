@@ -218,7 +218,7 @@ PASS  certificate unlocks only after a full track and its exam
 PASS  topology draws for every lab and incident
 PASS  the first open objective is marked, Next lab lights up when all are met, and the rank line follows the XP
       9384 commands
-PASS  no exceptions: odd commands in every lab, both languages  [slow: 5678ms]
+PASS  no exceptions: odd commands in every lab, both languages  [slow: 12045ms]
 
 20 passed, 0 failed
 
@@ -259,7 +259,7 @@ PASS  alerting: seeing no alert before the drill proves nothing
 PASS  IOS: running-config shows ACL, NAT, DHCP and OSPF, and unsaved changes are noticed
 PASS  player text never becomes HTML in the new tools
       5406 commands
-PASS  no exceptions: odd input for the new commands, in every new lab  [slow: 3397ms]
+PASS  no exceptions: odd input for the new commands, in every new lab  [slow: 8255ms]
 
 36 passed, 0 failed
 
@@ -334,7 +334,7 @@ PASS  full or blocked storage does not break the game
 PASS  wiping progress removes every stored server
       largest finished lab: 22.1 KB
       after 300 long listings: 75.0 KB
-PASS  snapshots stay small
+PASS  snapshots stay small  [slow: 2629ms]
 
 46 passed, 0 failed
 
@@ -343,9 +343,9 @@ PASS  rate, increase and an aggregation agree with each other
 PASS  a counter never goes down, and a restarted one gives no negative rate
 PASS  the past is kept: offset, max_over_time and changes see an outage that is over
 PASS  wrong PromQL is refused with a reason
-PASS  odd PromQL never crashes the game  [slow: 1665ms]
-PASS  dashboard: nothing is done at the start, and leaving out one step never finishes it
-PASS  dashboard: a reload in the middle keeps everything
+PASS  odd PromQL never crashes the game  [slow: 2999ms]
+PASS  dashboard: nothing is done at the start, and leaving out one step never finishes it  [slow: 3032ms]
+PASS  dashboard: a reload in the middle keeps everything  [slow: 3323ms]
 PASS  oncall: nothing is done at the start, and leaving out one step never finishes it
 PASS  oncall: a reload in the middle keeps everything
 PASS  dashboard: equal queries count, drawing the raw counter does not
@@ -375,7 +375,7 @@ PASS  the console on the landing page prints what the game prints
 PASS  every refusal quoted on the page is a real one
 PASS  the hint example is the real one
 PASS  the roadmap lists every lab, in order, with its real title in both languages
-PASS  every example under "What you'll learn" is what the game answers
+PASS  every example under "What you'll learn" is what the game answers  [slow: 2696ms]
 PASS  every logo has a name, its own movement, and an example that names a real lab
 PASS  every text exists in both languages
 PASS  every track button starts at the first lab of its track
@@ -412,15 +412,20 @@ PASS  a wrong code signs nobody in
 PASS  a code nobody asked for is never sent
 PASS  no sign-in from a folder
 PASS  labs are counted once when opened and once when finished
-PASS  switching counting off stops it and deletes what was counted
-PASS  Global Privacy Control is respected
+PASS  every browser is counted, and the privacy page does not promise otherwise
+PASS  signing in on the way to a lab ends in that lab
 PASS  deleting the account keeps only the progress in this browser
 PASS  nonsense from the server is dropped
 PASS  every table is closed and every function names its search path
 PASS  the scripts call only functions the database file creates
+PASS  landing profile: same ranks as the game
+PASS  landing profile: every text in both languages
+PASS  landing profile: XP and rank equal the game
+PASS  landing profile: someone else's or wiped progress is left out
+PASS  landing profile: nonsense is dropped
 PASS  no secret key in the config, and accounts are off until it is filled in
 PASS  privacy and admin pages: every text exists in both languages, files exist
 
-27 passed, 0 failed
+32 passed, 0 failed
 
-TOTAL 372 passed, 0 failed in 7.8s
+TOTAL 377 passed, 0 failed in 15.3s

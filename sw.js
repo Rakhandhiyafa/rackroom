@@ -7,7 +7,7 @@
 "use strict";
 const CACHE='rackroom-v1', WAIT=5000;
 const FILES=[
-  './','index.html','play.html','privacy.html','css/pages.css','js/page-lang.js','js/privacy.js','manifest.webmanifest',
+  './','index.html','play.html','privacy.html','css/pages.css','js/page-lang.js','js/privacy.js','js/profile.js','manifest.webmanifest',
   'css/landing-motion.css','css/landing.css','css/motion.css','css/style.css','css/tokens.css','img/certificate.webp',
   'img/icon-192.png','img/icon-512.png','img/lab.webp','img/pager.webp','js/app.js','js/backup.js',
   'js/account.js','js/cloud.js','js/config.js','js/embed.js','js/exams.js','js/i18n-series.js','js/i18n.js','js/labs-extra.js','js/labs-series.js',

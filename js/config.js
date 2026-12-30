@@ -10,6 +10,6 @@ const CLOUD={
   url:'https://ydgfxmdxgtbiywksirbf.supabase.co',
   key:'sb_publishable_AtsAJbsuFKGsfivQC0JHsQ_bc9DZL76',            // the publishable key; public on purpose
   providers:['github'],       // the ones switched on in Supabase → Authentication → Sign In / Providers
-  region:'',                           // where the database is, shown on the privacy page, such as 'Singapore'
-  contact:''                           // the address people can write to, shown on the privacy page
+  region:'Singapore (ap-southeast-1)',                           // where the database is, shown on the privacy page, such as 'Singapore'
+  contact:'rakhandhiya.7@gmail.com'                           // the address people can write to, shown on the privacy page
 };

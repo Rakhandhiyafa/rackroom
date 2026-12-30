@@ -36,7 +36,25 @@
       <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button>
     </div>
     <a class="btn primary" href="play.html" data-i="play">Play</a>
+    <button class="me" id="me" type="button" aria-expanded="false" aria-controls="mePanel" hidden><svg id="meIcon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.7-3.4 3-5 6.2-5s5.5 1.6 6.2 5"/></svg><span id="meInitial" aria-hidden="true"></span></button>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" data-i-label="menu" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14"/><path d="M3 13h14"/></svg></button>
+    <div class="me-panel" id="mePanel" role="dialog" aria-labelledby="meTitle" tabindex="-1" hidden>
+      <h2 id="meTitle" data-i="me_h">Your profile</h2>
+      <p class="me-note" id="meNote" role="status" hidden></p>
+      <div id="meOut">
+        <p data-i="me_p">Sign in to see your stats and progress, and to keep them on every device.</p>
+        <div class="me-login" id="meLogin"></div>
+        <p class="small"><span data-i="me_terms">We store your name, email and progress.</span> <a href="privacy.html" data-i="priv">Privacy</a></p>
+      </div>
+      <div id="meIn" hidden>
+        <p class="me-who"><b id="meName"></b><span id="meMail"></span></p>
+        <div class="me-rank"><b id="meRank"></b><span id="meXp"></span><span class="bar" id="meBar"></span><span class="small" id="meNext"></span></div>
+        <p class="me-labs" id="meLabs"></p>
+        <ul class="me-tracks" id="meTracks"></ul>
+        <p class="small" id="meBest" hidden></p>
+        <div class="me-do"><a class="btn primary" id="meGo" href="play.html"></a><a class="btn" id="meAdmin" href="admin.html" data-i="me_admin" hidden>Admin page</a><button class="btn quiet" id="meLeave" type="button" data-i="me_out">Sign out</button></div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -575,9 +593,19 @@ switchport mode …</i>
     <a class="foot-link" href="privacy.html" data-i="priv">Privacy</a>
   </div>
 </footer>
+<dialog class="ask" id="ask" aria-labelledby="askT">
+  <h2 id="askT" data-i="ask_h">Keep your progress?</h2>
+  <p data-i="ask_p">Sign in, and your labs, XP and exams follow you to every device. As a guest, they stay in this browser. You can still sign in later without losing anything.</p>
+  <div class="me-login" id="askLogin"></div>
+  <a class="btn" id="askGuest" href="play.html" data-i="ask_guest">Play as a guest</a>
+  <p class="small"><span data-i="ask_terms">With an account, we store your name, email and progress. For guests, we only count the labs, without a name.</span> <a href="privacy.html" data-i="priv">Privacy</a></p>
+  <button class="ask-x" id="askX" type="button" data-i-label="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+</dialog>
 <script src="js/landing-demo.js"></script>
 <script src="js/config.js"></script>
+<script src="js/cloud.js"></script>
 <script src="js/landing.js"></script>
+<script src="js/profile.js"></script>
 <script src="js/landing-console.js"></script>
 <script src="js/certificate.js"></script>
 <script src="js/landing-motion.js"></script>

@@ -7,7 +7,7 @@
 ============================================================================ */
 "use strict";
 const Cloud=(()=>{
-  const SES='rackroom.session.v1', VER='rackroom.pkce', NAMES={github:'GitHub',google:'Google',gitlab:'GitLab',azure:'Microsoft',discord:'Discord'};
+  const SES='rackroom.session.v1', VER='rackroom.pkce', GOTO='rackroom.goto', NAMES={github:'GitHub',google:'Google',gitlab:'GitLab',azure:'Microsoft',discord:'Discord'};
   const get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, put=(k,v)=>{ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} };
   const base=()=>CLOUD.url.replace(/\/+$/,''), on=()=>/^https?:\/\/[^/]+/.test(CLOUD.url)&&!!CLOUD.key;
   const canSignIn=()=>on()&&/^https?:$/.test(location.protocol)&&!!(window.crypto&&crypto.subtle);
@@ -34,11 +34,15 @@ const Cloud=(()=>{
   const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   return {
     on, canSignIn, get, put, user:()=>on()&&session()?session().user:null, label:p=>NAMES[p]||p,
-    async signIn(provider){
+    /* to: a page to come back to instead of this one, such as play.html#acl. The part after # waits in this tab, because the trip drops it */
+    async signIn(provider,to){
+      const [page,part]=(to||'').split('#'); try{ if(part) sessionStorage.setItem(GOTO,part); else sessionStorage.removeItem(GOTO); }catch(e){}
       const v=[...crypto.getRandomValues(new Uint8Array(48))].map(n=>n.toString(16).padStart(2,'0')).join(''); put(VER,v);
       const hash=b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))));
-      location.assign(`${base()}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(location.origin+location.pathname)}&code_challenge=${hash}&code_challenge_method=s256`);
+      location.assign(`${base()}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(page?new URL(page,location.href).href:location.origin+location.pathname)}&code_challenge=${hash}&code_challenge_method=s256`);
     },
+    /* the lab someone was on the way to when they signed in */
+    goto(){ if(!/[?&](code|error)=/.test(location.search||'')) return ''; try{ const g=sessionStorage.getItem(GOTO); sessionStorage.removeItem(GOTO); return g||''; }catch(e){ return ''; } },
     /* back from the provider: 'in', 'failed', or '' when this page load is not a return */
     async finish(){
       const q=new URLSearchParams(location.search||''), code=q.get('code'), v=get(VER); if(!on()||!v||!(code||q.get('error'))) return '';

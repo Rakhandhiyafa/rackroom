@@ -257,6 +257,7 @@ rackroom/
 │   ├── config.js           # accounts: address and publishable key (empty = no accounts)
 │   ├── cloud.js            # sign-in (OAuth with PKCE) and calls to Supabase
 │   ├── account.js          # account dialog, progress sync, lab counting
+│   ├── profile.js          # profile circle on the landing page: stats, sign-in, admin link
 │   ├── admin.js, privacy.js, page-lang.js  # admin.html and privacy.html
 │   ├── certificate.js      # draws the certificate (game and landing page)
 │   └── modes.js            # pager duty, sandbox, certificate dialog

@@ -24,7 +24,7 @@ A single-page browser game: the player is a SysAdmin / Network Engineer / Securi
 - `js/backup.js` — export/import of progress, practice suggestions
 - `sw.js`, `manifest.webmanifest`, `js/offline.js` — offline use; list every new page asset in `FILES`
 - `js/persist.js` — per-lab snapshots `rackroom.lab.v1.<id>`; must come after every script that adds devices or labs
-- `js/config.js`, `js/cloud.js`, `js/account.js` — optional accounts (Supabase, plain `fetch`): with an empty config nothing shows and nothing is sent. The browser only calls the `rr_*` functions of `supabase/schema.sql`, never a table; a new right belongs there first. Sync merges through `importData()`. `admin.html` and `privacy.html` use `css/pages.css`, `js/page-lang.js`; what is stored must match the text of `privacy.html`
+- `js/config.js`, `js/cloud.js`, `js/account.js` — optional accounts (Supabase, plain `fetch`): with an empty config nothing shows and nothing is sent. The browser only calls the `rr_*` functions of `supabase/schema.sql`, never a table; a new right belongs there first. Sync merges through `importData()`. `admin.html` and `privacy.html` use `css/pages.css`, `js/page-lang.js`; what is stored must match the text of `privacy.html`. `js/profile.js` is the profile circle on the landing page: it only reads, the game does all syncing
 - `js/topology.js`, `js/ui.js`, `js/modes.js` — live map; panels, dialogs and mobile keys; pager, sandbox, certificate; `js/certificate.js` draws the certificate for the game and for the landing page's sample (`img/certificate.webp` is only the picture shown before the script runs)
 - `tests/` — `node tests/run.js`
 - `rackroom-repo.zip` — the original 11-lab version, kept as a backup; not used by the site

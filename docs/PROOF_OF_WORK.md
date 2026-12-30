@@ -8,7 +8,7 @@ Tanggal: 30 Desember 2026. Versi asli tersimpan utuh di `rackroom-repo.zip`.
 node tests/run.js
 ```
 
-Hasil terakhir: **372 lolos, 0 gagal** ([tests-after.txt](proof/tests-after.txt)). Tes bug yang sama dijalankan ke versi asli dan versi baru:
+Hasil terakhir: **377 lolos, 0 gagal** ([tests-after.txt](proof/tests-after.txt)). Tes bug yang sama dijalankan ke versi asli dan versi baru:
 
 | | Lolos | Gagal | Output |
 |---|---|---|---|
@@ -128,7 +128,7 @@ Juga, dari putaran pertama: 5 lab (`diskfull`, `gitci`, `k8s`, `terraform`, `era
 - **Offline**: di Edge, situs dibuka sekali, servernya dimatikan, lalu kedua halaman dibuka lagi. Game dan font tetap jalan, dan Edge tidak melaporkan halangan untuk memasangnya sebagai aplikasi.
 - **Layar pendek**: di 1024×768, 1280×633, 1280×720, 1280×800, 1366×768, 1440×900, dan 1920×1080, semua target dari 34 lab dan 4 ujian terlihat tanpa scroll, dalam dua bahasa. Kalau tidak muat, briefing yang bisa digulir.
 - **Gambar**: tiga gambar landing page turun dari 862 KB menjadi 328 KB.
-- **Akun (opsional, mati sampai `js/config.js` diisi)**: masuk dengan GitHub atau Google, progres ikut ke perangkat lain, hapus akun dari dalam game, [halaman admin](proof/admin.png) dan halaman privasi. Aturan akses di `supabase/schema.sql` diuji 26 kali di PostgreSQL sungguhan, dan alur masuk, sinkron, ganti akun, serta hapus akun dicoba di browser dengan pengganti Supabase. **Belum diuji di proyek Supabase asli.** Cara menyalakannya: [ACCOUNTS.md](ACCOUNTS.md).
+- **Akun (opsional, mati sampai `js/config.js` diisi)**: masuk dengan GitHub atau Google, progres ikut ke perangkat lain, hapus akun dari dalam game, [halaman admin](proof/admin.png) dan halaman privasi. Aturan akses di `supabase/schema.sql` diuji 26 kali di PostgreSQL sungguhan, dan alur masuk, sinkron, ganti akun, serta hapus akun dicoba di browser dengan pengganti Supabase. Login dan halaman admin sudah dipakai di proyek Supabase asli. Cara menyalakannya: [ACCOUNTS.md](ACCOUNTS.md).
 - **Sertifikat baru**: pelat rack dengan cincin yang terisi satu ruas per lab, dan empat kabel jalur yang menyala saat jalurnya lulus ujian ([gambar](proof/certificate.png)). Contoh di landing page digambar oleh kode yang sama dengan nama pengunjung.
 - **What you'll learn**: bagian baru di landing page dengan 19 sistem dan alat, masing-masing dengan logo beranimasi dan contoh perintah asli dari lab ([gambar](proof/landing-learn.png)). Tes memutar ulang setiap contoh di game dan membandingkan jawabannya.
 - **Pratinjau link**: kedua halaman punya gambar dan teks sendiri. Langkah workflow-nya dijalankan di komputer lokal.

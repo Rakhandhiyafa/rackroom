@@ -94,6 +94,15 @@ const ID_TEXT = {
   a2: "Tidak. Semua server, router, dan jaringan disimulasikan di dalam tab browser. Yang kamu ketik tidak sampai ke mesinmu atau ke internet.",
   q3: "Progresku disimpan di mana?",
   priv: "Privasi",
+  ask_h: "Simpan progresmu?",
+  ask_p: "Kalau kamu masuk, lab, XP, dan ujianmu ikut ke setiap perangkat. Sebagai tamu, semuanya tetap di browser ini. Kamu tetap bisa masuk nanti tanpa kehilangan apa pun.",
+  ask_guest: "Main sebagai tamu",
+  ask_terms: "Dengan akun, kami menyimpan nama, email, dan progresmu. Untuk tamu, kami hanya menghitung lab, tanpa nama.",
+  me_h: "Profilmu",
+  me_p: "Masuk untuk melihat statistik dan progresmu, dan menyimpannya di setiap perangkat.",
+  me_terms: "Kami menyimpan nama, email, dan progresmu.",
+  me_admin: "Halaman admin",
+  me_out: "Keluar",
   a3b: "Atau masuk di dalam game. Lab yang selesai, XP, dan ujianmu lalu tersimpan di akun dan ikut ke setiap perangkat.",
   a3: "Di browser ini, di perangkat ini. Kamu tidak perlu akun, tetapi menghapus data situs juga menghapus progres. Supaya aman atau untuk pindah perangkat, unduh file cadangan dari daftar lab dan pulihkan di sana.",
   q4: "Seberapa mirip dengan aslinya?",
@@ -197,6 +206,7 @@ const ID_TEXT = {
 };
 /* texts that exist only in script: [English, Indonesian] */
 const TXT = {
+  close: ['Close','Tutup'],
   scenes: ['Choose a situation','Pilih situasi'], console: ['Console output','Keluaran konsol'], map: ['Network map','Peta jaringan'], hint_l: ['Example of the three hint steps','Contoh tiga tahap petunjuk'],
   lab_alt: ['The game during the monitoring lab: briefing and objectives on the left, the terminal in the middle, network map and server rack on the right.','Tampilan game di lab monitoring: briefing dan target di kiri, terminal di tengah, peta jaringan dan rack di kanan.'],
   pager_alt: ['Pager duty: a countdown and score above an incident, with the terminal next to it.','Pager duty: hitung mundur dan skor di atas sebuah insiden, dengan terminal di sebelahnya.'],
@@ -258,8 +268,9 @@ if(CLOUD.url&&CLOUD.key) $$('[data-cloud]').forEach(e=>{ e.hidden=false; });
   bench.classList.add('live'); choose(cur); narrow.addEventListener('change',place); }
 
 /* ------------------------------- progress ------------------------------- */
-function showProgress(){
-  const s=readSave(), done=new Set(Array.isArray(s.completed)?s.completed:[]);
+/* account: labs finished in the account, from profile.js */
+function showProgress(account){
+  const s=readSave(), done=new Set([...(Array.isArray(s.completed)?s.completed:[]),...(account||[])]);
   $$('.cabinet li').forEach(li=>{ const ok=done.has(li.dataset.lab); li.classList.toggle('done',ok); li.querySelector('.ok').hidden=!ok; });
   $$('.track').forEach(tr=>{ const n=tr.querySelectorAll('.done').length, all=tr.querySelectorAll('.cabinet li').length, p=tr.querySelector('.tally'); p.hidden=!n; p.textContent=L(TXT.tally).replace('{a}',n).replace('{n}',all);
     const jump=$(`.jump a[href="#${tr.id}"]`); jump.lastElementChild.textContent=n?n+'/'+all:L(TXT.labsN).replace('{n}',all); jump.style.setProperty('--p',n/all);

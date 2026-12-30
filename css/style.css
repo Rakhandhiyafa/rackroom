@@ -288,7 +288,6 @@ dialog > p, #certBody > p{ padding:0 20px 10px; } .best{ font-family:var(--mono)
 .acc-btn.on{ color:var(--green); border-color:var(--green-dim); } #accOut > p, #accIn > p, #accOther > p{ padding:0 20px 12px; } #accDlg .note a{ color:var(--cyan); } #accWhy{ color:var(--amber); }
 .acc-login{ display:grid; gap:8px; padding:4px 20px 16px; } .acc-login .btn{ min-height:44px; } .acc-who b{ display:block; font-size:18px; color:var(--white); overflow-wrap:anywhere; } .acc-who span{ color:var(--ink-dim); overflow-wrap:anywhere; }
 .acc-state{ color:var(--ink); } .acc-state.ok{ color:var(--green); } .acc-state.offline, .acc-state.error{ color:var(--amber); } #accDlg a.btn{ text-decoration:none; }
-.acc-count{ display:flex; align-items:center; gap:10px; min-height:44px; padding:8px 20px 14px; border-top:1px solid var(--line); font-size:14px; color:var(--ink-dim); cursor:pointer; } .acc-count input{ width:18px; height:18px; accent-color:var(--green); }
 
 /* toast */
 #toast{
