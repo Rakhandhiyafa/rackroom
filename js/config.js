@@ -7,9 +7,9 @@
 ============================================================================ */
 "use strict";
 const CLOUD={
-  url:'',                              // https://abcdefgh.supabase.co
-  key:'',                              // sb_publishable_…
-  providers:['github','google'],       // the ones switched on in Supabase → Authentication → Sign In / Providers
+  url:'https://ydgfxmdxgtbiywksirbf.supabase.co',
+  key:'sb_publishable_AtsAJbsuFKGsfivQC0JHsQ_bc9DZL76',            // the publishable key; public on purpose
+  providers:['github'],       // the ones switched on in Supabase → Authentication → Sign In / Providers
   region:'',                           // where the database is, shown on the privacy page, such as 'Singapore'
   contact:''                           // the address people can write to, shown on the privacy page
 };

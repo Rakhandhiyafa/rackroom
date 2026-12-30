@@ -21,7 +21,7 @@ function server() {
 function device(S, store = {}, o = {}) {
   const g = fresh(store), w = g.ev('globalThis'); w.gone = [];
   Object.assign(w, { fetch: S.fetch, crypto: webcrypto, btoa, TextEncoder, URLSearchParams, Uint8Array }); Object.assign(w.location, { protocol: o.protocol || 'https:', origin: 'https://game.test', search: o.search || '', assign: u => w.gone.push(u) });
-  if (!o.off) g.ev("CLOUD.url='https://db.test/';CLOUD.key='sb_publishable_x'"); if (o.before) g.ev(o.before); g.ev('boot()'); g.w = w; g.settle = async () => { for (let i = 0; i < 6; i++) await later(); return g; }; return g;
+  g.ev(o.off ? "CLOUD.url='';CLOUD.key=''" : "CLOUD.url='https://db.test/';CLOUD.key='sb_publishable_x'"); if (o.before) g.ev(o.before); g.ev('boot()'); g.w = w; g.settle = async () => { for (let i = 0; i < 6; i++) await later(); return g; }; return g;
 }
 /* the whole trip: button, provider, and back with a code */
 async function signIn(S, user, store = {}) { const a = device(S, store); await a.settle(); a.ev("Cloud.signIn('github')"); await a.settle(); const q = new URL(a.w.gone[0]).searchParams; S.codes['c' + user] = { user, challenge: q.get('code_challenge') }; const b = device(S, a.store, { search: '?code=c' + user }); await b.settle(); b.trip = a.w.gone[0]; return b; }
@@ -60,7 +60,7 @@ const sync = async g => { g.ev('syncAccount()'); await g.settle(); };
   is('deleting the account keeps only the progress in this browser', R.del, [true, null, 'orientation', 0]); is('nonsense from the server is dropped', R.junk, ['router', 100, null, 'ok']);
   t('every table is closed and every function names its search path', () => { const T = [...sql.matchAll(/create table if not exists public\.(\w+)/g)].map(m => m[1]), F = [...sql.matchAll(/create or replace function public\.(\w+)[\s\S]*?\$\$/g)]; const rev = sql.match(/revoke all on public\.[^;]+/)[0]; return T.length === 4 && T.every(x => new RegExp(`alter table public\\.${x} +enable row level security`).test(sql) && rev.includes('public.' + x)) && F.length === 6 && F.every(m => /security definer set search_path = ''/.test(m[0]) && sql.match(/revoke all on function[^;]+/)[0].includes(m[1])) && !/grant [^;]* on (table )?public\.rr_/.test(sql); });
   t('the scripts call only functions the database file creates', () => [...(read('js/account.js') + read('js/admin.js')).matchAll(/rpc\('(\w+)'/g)].every(m => sql.includes('function public.' + m[1] + '(')));
-  t('no secret key in the config, and accounts are off until it is filled in', () => { const c = read('js/config.js'); return !/sb_secret_[A-Za-z0-9]|service_role|eyJ/.test(c) && (/url:''/.test(c) === /key:''/.test(c)); });
+  t('no secret key in the config, and accounts are off until it is filled in', () => { const c = read('js/config.js'); return !/sb_secret_[A-Za-z0-9]|service_role|eyJ/.test(c) && (/url:'',/.test(c) ? /key:'',/.test(c) : /url:'https:\/\/[a-z0-9]+\.supabase\.co',/.test(c) && /key:'sb_publishable_[\w-]+',/.test(c)); });
   t('privacy and admin pages: every text exists in both languages, files exist', () => { const bad = []; for (const p of ['privacy', 'admin']) { const h = read(p + '.html'), js = read(`js/${p}.js`); for (const m of h.matchAll(/data-i="(\w+)"/g)) if (!new RegExp(`[{,\\s]${m[1]}:'`).test(js)) bad.push(p + ':' + m[1]); for (const m of h.matchAll(/(?:src|href)="((?:css|js|img)\/[^"]+|\w+\.html)"/g)) if (!fs.existsSync(path.join(root, m[1]))) bad.push(m[1]); } return !bad.length || bad; });
   end();
 })();

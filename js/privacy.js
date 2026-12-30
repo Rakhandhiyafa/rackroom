@@ -15,6 +15,8 @@ const ID={
   c:'Ada pertanyaan, atau ada data yang ingin diperbaiki? Tulis ke', date:'Terakhir diubah 30 Desember 2026.'
 };
 pageLang(ID,()=>{
+  /* name only the sign-in services that are switched on */
+  const via=CLOUD.providers.map(p=>({github:'GitHub',google:'Google'})[p]||p).join(lang==='id'?' atau ':' or '), p3=$('[data-i=p3]'); p3.textContent=p3.textContent.replace(/GitHub (or|atau) Google/,via);
   $('#cloudOff').hidden=!!(CLOUD.url&&CLOUD.key); $('#contact').hidden=!CLOUD.contact; $('#mail').textContent=CLOUD.contact; $('#mail').href='mailto:'+CLOUD.contact;
   $('#region').hidden=!CLOUD.region; $('#region').textContent=(lang==='id'?'Database-nya berada di ':'The database is in ')+CLOUD.region+'.';
 });
