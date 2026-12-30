@@ -1,5 +1,9 @@
 # rackroom — datacenter operations simulator
 
+**[Play it in your browser](https://rakhandhiyafa.github.io/rackroom/)**. Free, no account needed, nothing to install.
+
+[![The RackRoom landing page, with a server you can repair right there](docs/screenshots/landing.png)](https://rakhandhiyafa.github.io/rackroom/)
+
 A browser game where you play the night-shift **SysAdmin / Network Engineer / Security Engineer / DevOps** in a server room. You get a real-feeling terminal, a rack of devices that react to what you configure, and thirty-four labs whose objectives can only be completed by typing the commands you'd actually use on production gear.
 
 Nothing is point-and-click. If you want nginx up, you type `sudo systemctl start nginx`. If you want a trunk port, you climb into `config-if` mode and type `switchport mode trunk` — and it will reject you until you've set the encapsulation, exactly like IOS does.
@@ -17,6 +21,22 @@ Nothing is point-and-click. If you want nginx up, you type `sudo systemctl start
 - **English and Bahasa Indonesia**, switchable at any time.
 - **Everything persists** in `localStorage`: progress, and the servers themselves. Reload in the middle of a lab and the files, services, routes and console are still there. XP, ranks, career tracks, a certificate, replayable labs, and a backup file to move progress to another device.
 - **Works offline**: on an HTTPS site the game can be installed and starts without a connection after the first visit.
+
+---
+
+## Screenshots
+
+**A lab.** The briefing and objectives on the left, a terminal that answers like the real tool, and the devices reacting on the right.
+
+![A networking lab: an access list typed on a Cisco-style router, then tested from a guest PC](docs/screenshots/lab.png)
+
+**Monitoring.** The dashboard is drawn from live PromQL results, so it is wrong until your queries are right.
+
+![The dashboard lab, with three Grafana panels showing requests, failures and CPU](docs/screenshots/dashboard.png)
+
+| The lab map | The certificate | On a phone |
+|---|---|---|
+| ![Four tracks of labs, each ending in a final exam](docs/screenshots/labs.png) | ![A certificate with one ring segment for every finished lab](docs/screenshots/certificate.png) | ![A lab on a narrow screen, with tabs for mission, terminal and rack](docs/screenshots/mobile.png) |
 
 ---
 
@@ -262,7 +282,7 @@ rackroom/
 │   ├── certificate.js      # draws the certificate (game and landing page)
 │   └── modes.js            # pager duty, sandbox, certificate dialog
 ├── tests/                  # node tests/run.js (no dependencies)
-├── docs/                   # proof of work and screenshots
+├── docs/                   # guides, proof of work, and the screenshots used above
 ├── .github/workflows/deploy-pages.yml
 ├── CLAUDE.md
 ├── LICENSE                 # MIT

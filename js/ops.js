@@ -150,7 +150,7 @@ function cmdKill(cmd,a,elevated){
   if(!rest.length){ printLine(`${cmd}: usage: ${cmd} [-9] ${cmd==='kill'?'pid …':'pattern'}`,'err'); return; }
   const R=procTable(), hits=cmd==='kill'?rest.map(x=>R.find(r=>r.pid===+x)||{miss:x}):R.filter(r=>r.cmd.includes(rest[0]));
   if(!hits.length){ world.status=1; return; }
-  hits.forEach(r=>{ if(r.miss){ printLine(`bash: kill: (${r.miss}) - No such process`,'err'); return; }
+  hits.forEach(r=>{ if('miss' in r){ printLine(/^\d+$/.test(r.miss)?`bash: kill: (${r.miss}) - No such process`:`bash: kill: ${r.miss}: arguments must be process or job IDs`,'err'); return; }
     if(!elevated&&r.u!==D().user){ printLine(cmd==='kill'?`bash: kill: (${r.pid}) - Operation not permitted`:`pkill: killing pid ${r.pid} failed: Operation not permitted`,'err'); return; }
     if(r.pid===1||r.pid===1803||r.pid===612){ printLine('(that would end your own session; the lab keeps it running)','sys'); return; } killPid(r.pid,sig); });
   renderRack(); check();
@@ -256,7 +256,9 @@ function cmdTar(a,elevated){
   check();
 }
 function cmdDiff(a){
-  const [x,y]=plainArgs(a), px=resolvePath(x||''), py=resolvePath(y||''), A=fsGet(px), B=fsGet(py); if(!x||!y){ printLine('diff: missing operand','err'); return; }
+  let [x,y]=plainArgs(a), px=resolvePath(x||''), py=resolvePath(y||''), A=fsGet(px), B=fsGet(py); if(!x||!y){ printLine('diff: missing operand','err'); return; }
+  /* a directory and a file: compare with the file of that name inside the directory */
+  if(A&&B&&A.t!==B.t){ const into=(d,p)=>d.replace(/\/$/,'')+'/'+p.split('/').pop(); if(A.t==='d'){ x=into(x,py); px=resolvePath(x); A=fsGet(px); } else { y=into(y,px); py=resolvePath(y); B=fsGet(py); } if(A&&B&&A.t!==B.t){ printLine(`File ${x} is a ${A.t==='d'?'directory':'regular file'} while file ${y} is a ${B.t==='d'?'directory':'regular file'}`); world.status=1; return; } }
   if(!A||!B){ printLine(`diff: ${A?y:x}: No such file or directory`,'err'); world.status=2; return; }
   const file=(p,q,n1,n2)=>{ if(!canRead(p,fsGet(p))||!canRead(q,fsGet(q))){ deny('diff',canRead(p,fsGet(p))?n2:n1); return false; } const R=lineDiff(toLines(fsGet(p).c),toLines(fsGet(q).c)); if(!R.some(r=>r[0]!==' ')) return true; R.filter(r=>r[0]!==' ').forEach(([s,l])=>printLine((s==='-'?'< ':'> ')+l,s==='-'?'del':'ok')); return false; };
   let same=true;
@@ -344,7 +346,7 @@ const httpService=(d,port)=>HTTP_SERVICES[port]||(d&&d.app&&d.app.port===port?(x
 function httpExtra(url,a,cmd){
   const m=/^(?:(https?):\/\/)?([\w.\-]+)(?::(\d+))?(\/[^\s]*)?$/i.exec(url); if(!m) return false;
   const tls=(m[1]||'').toLowerCase()==='https', host=m[2], port=+m[3]||(tls?443:80), path=m[4]||'/', src=D();
-  if(world.net){ netCurl(host,port,cmd); return true; }
+  if(world.net){ netCurl(host,port,cmd,a); return true; }
   let dst=deviceAt(host); if(!dst&&tls&&src.nginxTls&&src.nginxTls.cn===host) dst=src;
   const st=dst&&portState(src,dst,port), special=tls||!!httpService(dst,port)||(dst&&dst!==src)||(port===80&&dst===src&&(src.nginxRet||src.nginxNo80)); if(!special||(!dst)) return false;
   if(st==='timeout'){ printLine(`curl: (28) Failed to connect to ${host} port ${port} after 5001 ms: Timeout was reached`,'err'); return true; }

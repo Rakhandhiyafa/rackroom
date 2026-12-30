@@ -384,7 +384,8 @@ function cmdGrep(a){
   world.status=any?0:1;
 }
 function cmdWc(a){
-  const fl=a.filter(x=>/^-/.test(x)).join(''), src=readInputs(a.filter(x=>!/^-/.test(x)),'wc'); if(!src) return;
+  const fl=a.filter(x=>/^-/.test(x)).join('').replace(/m/g,'c'), odd=/[^-lwc]/.exec(fl); if(odd){ printLine(`wc: invalid option -- '${odd[0]}'`,'err'); setStatus(1); return; }
+  const src=readInputs(a.filter(x=>!/^-/.test(x)),'wc'); if(!src) return;
   src.forEach(s=>{
     const txt=s.lines.join('\n'), v={l:s.lines.length,w:(txt.match(/\S+/g)||[]).length,c:txt.length+(s.lines.length?1:0)};
     const show=['l','w','c'].filter(k=>!fl.replace(/-/g,'')||fl.includes(k)).map(k=>v[k]);

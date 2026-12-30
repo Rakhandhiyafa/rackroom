@@ -119,7 +119,7 @@ PASS  oncall: solution completes it, one summary, correct XP
 PASS  oncall: the printed hints alone are enough to finish
 PASS  copy: every lab and objective has hints and takeaways in both languages
       [7775,7775,"NOC Legend",34]
-PASS  playing every lab in one session reaches the top rank and max XP
+PASS  playing every lab in one session reaches the top rank and max XP  [slow: 1943ms]
 
 105 passed, 0 failed
 
@@ -218,13 +218,16 @@ PASS  certificate unlocks only after a full track and its exam
 PASS  topology draws for every lab and incident
 PASS  the first open objective is marked, Next lab lights up when all are met, and the rank line follows the XP
       9384 commands
-PASS  no exceptions: odd commands in every lab, both languages  [slow: 12045ms]
+PASS  no exceptions: odd commands in every lab, both languages  [slow: 17368ms]
 
 20 passed, 0 failed
 
 === series ===
 PASS  every track is a series, in order
 PASS  permissions: 777 fails, reading as yourself is denied, wrong owner is refused
+PASS  odd arguments get an answer a real tool would give
+PASS  routed labs: curl -I shows headers only, and localhost is the machine itself
+PASS  nat: a second host behind the same address gets its own replies
 PASS  chmod: octal and symbolic modes show up in ls -l and stat
 PASS  users: -G without -a drops the other groups, broad sudo rules do not count
 PASS  users: visudo reports the line of a syntax error
@@ -259,9 +262,9 @@ PASS  alerting: seeing no alert before the drill proves nothing
 PASS  IOS: running-config shows ACL, NAT, DHCP and OSPF, and unsaved changes are noticed
 PASS  player text never becomes HTML in the new tools
       5406 commands
-PASS  no exceptions: odd input for the new commands, in every new lab  [slow: 8255ms]
+PASS  no exceptions: odd input for the new commands, in every new lab  [slow: 12721ms]
 
-36 passed, 0 failed
+39 passed, 0 failed
 
 === exams ===
 PASS  exam sysadmin: nothing is right at the start, the full repair passes, no XP is paid
@@ -334,7 +337,7 @@ PASS  full or blocked storage does not break the game
 PASS  wiping progress removes every stored server
       largest finished lab: 22.1 KB
       after 300 long listings: 75.0 KB
-PASS  snapshots stay small  [slow: 2629ms]
+PASS  snapshots stay small  [slow: 4887ms]
 
 46 passed, 0 failed
 
@@ -343,9 +346,9 @@ PASS  rate, increase and an aggregation agree with each other
 PASS  a counter never goes down, and a restarted one gives no negative rate
 PASS  the past is kept: offset, max_over_time and changes see an outage that is over
 PASS  wrong PromQL is refused with a reason
-PASS  odd PromQL never crashes the game  [slow: 2999ms]
-PASS  dashboard: nothing is done at the start, and leaving out one step never finishes it  [slow: 3032ms]
-PASS  dashboard: a reload in the middle keeps everything  [slow: 3323ms]
+PASS  odd PromQL never crashes the game  [slow: 3718ms]
+PASS  dashboard: nothing is done at the start, and leaving out one step never finishes it  [slow: 4394ms]
+PASS  dashboard: a reload in the middle keeps everything  [slow: 3802ms]
 PASS  oncall: nothing is done at the start, and leaving out one step never finishes it
 PASS  oncall: a reload in the middle keeps everything
 PASS  dashboard: equal queries count, drawing the raw counter does not
@@ -375,7 +378,7 @@ PASS  the console on the landing page prints what the game prints
 PASS  every refusal quoted on the page is a real one
 PASS  the hint example is the real one
 PASS  the roadmap lists every lab, in order, with its real title in both languages
-PASS  every example under "What you'll learn" is what the game answers  [slow: 2696ms]
+PASS  every example under "What you'll learn" is what the game answers
 PASS  every logo has a name, its own movement, and an example that names a real lab
 PASS  every text exists in both languages
 PASS  every track button starts at the first lab of its track
@@ -428,4 +431,4 @@ PASS  privacy and admin pages: every text exists in both languages, files exist
 
 32 passed, 0 failed
 
-TOTAL 377 passed, 0 failed in 15.3s
+TOTAL 380 passed, 0 failed in 18.9s

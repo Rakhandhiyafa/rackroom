@@ -62,7 +62,7 @@ function netSend(id,p){
   for(let n=0;n<16;n++){
     const d=world.devices[at], ifs=l3ifs(at), rt=d.kind==='cisco', i=inIf&&d.interfaces[inIf]; if(inIf&&rt) hops.push(d.interfaces[inIf].ip);
     if(i&&i.aclIn&&!aclAllows(d,i.aclIn,p,true)) return {ok:false,why:'acl',at,path,hops};
-    if(i&&i.nat==='outside'&&d.xlate){ const x=d.xlate.find(x=>x.out===p.dst&&x.peer===p.src); if(x) p={...p,dst:x.in}; }
+    if(i&&i.nat==='outside'&&d.xlate){ const x=d.xlate.filter(x=>x.out===p.dst&&x.peer===p.src).pop(); /* newest: the reply belongs to the request just sent */ if(x) p={...p,dst:x.in}; }
     if(ifs.some(f=>f.ip===p.dst)) return {ok:true,at,p,path,hops};
     if(at!==id&&!rt) return {ok:false,why:'host',at,path,hops};
     const r=routeFor(at,p.dst); if(!r) return {ok:false,why:at===id?'net':'noroute',at,path,hops};
@@ -83,10 +83,11 @@ function netPing(from,host){
   if(r.ok) world.checkPending=true; return r.ok?'ok':r.at===from&&r.why==='net'?'net':r.at===from&&r.why==='arp'&&world.devices[from].kind==='linux'?'host':'timeout';
 }
 function netPort(from,host,port){
+  const own=D(); if(['localhost','127.0.0.1'].includes(host)&&own.kind==='linux') return (port===80&&own.services.nginx.running)||(port===22&&own.services.ssh.running)?'open':'refused';
   const r=isIP(host)?netTrip(from,host,'tcp',port):{ok:false,path:[from]}; pulsePath(r.path,r.ok); if(!r.ok) return 'timeout'; const d=world.devices[r.at], S=d.services; return d.kind==='linux'&&((port===80&&S.nginx.running)||(port===22&&S.ssh.running))?'open':'refused';
 }
-function netCurl(host,port,cmd){
-  const st=netPort(world.activeId,host,port); if(st==='open'&&port===80){ const d=Object.values(world.devices).find(x=>x.kind==='linux'&&x.interfaces.eth0.ip===host); printBlock(d.fs['/var/www/html/index.html'].c); return; }
+function netCurl(host,port,cmd,a=[]){
+  const st=netPort(world.activeId,host,port); if(st==='open'&&port===80){ const d=['localhost','127.0.0.1'].includes(host)?D():Object.values(world.devices).find(x=>x.kind==='linux'&&x.interfaces.eth0.ip===host); if(cmd==='curl'&&a.includes('-I')) printBlock('HTTP/1.1 200 OK\nServer: nginx/1.24.0 (Ubuntu)\nContent-Type: text/html'); else printBlock(d.fs['/var/www/html/index.html'].c); return; }
   printLine(st==='open'?`${cmd}: (1) Received HTTP/0.9 when not allowed`:`${cmd}: (${st==='refused'?7:28}) Failed to connect to ${host} port ${port} after ${st==='refused'?1:5001} ms: ${st==='refused'?'Connection refused':'Timeout was reached'}`,'err');
 }
 function netTrace(host){

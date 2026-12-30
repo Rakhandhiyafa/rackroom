@@ -64,7 +64,7 @@ function cmdSeq(a){
   const wd=w?Math.max(...L.map(x=>x.length)):0; if(L.length) printBlock(L.map(x=>x.padStart(wd,'0')).join(s));
 }
 function cmdXargs(a,elevated){
-  let n=0, I=null, i=0; for(;i<a.length&&a[i][0]==='-';i++){ const m=/^-n(\d*)$/.exec(a[i]), r=/^-I(.*)$/.exec(a[i]); if(m) n=+(m[1]||a[++i]); else if(r) I=r[1]||a[++i]; else if(a[i]!=='-r'&&a[i]!=='-0'){ printLine(`xargs: invalid option -- '${a[i].replace(/^-+/,'')[0]}'`,'err'); return; } }
+  let n=0, I=null, i=0; for(;i<a.length&&a[i][0]==='-';i++){ if(a[i]==='--'){ i++; break; } const m=/^-n(\d*)$/.exec(a[i]), r=/^-I(.*)$/.exec(a[i]); if(m) n=+(m[1]||a[++i]); else if(r) I=r[1]||a[++i]; else if(a[i]!=='-r'&&a[i]!=='-0'){ printLine(`xargs: invalid option -- '${a[i].replace(/^-+/,'')[0]}'`,'err'); return; } }
   const cmd=a.slice(i).length?a.slice(i):['echo'], src=world.stdin||[], pre=elevated?['sudo']:[]; world.stdin=null; let bad=false; const go=c=>{ if(--world.budget<0) throw { stop:true }; setStatus(0); execSimple([...pre,...c]); if(world.status) bad=true; };
   if(I) src.filter(l=>l.trim()).forEach(l=>go(cmd.map(x=>x.replaceAll(I,l.trim())))); else { const W=src.flatMap(l=>l.trim().split(/\s+/)).filter(Boolean); if(!W.length){ if(!a.includes('-r')&&cmd[0]==='echo') printLine(''); return; } for(let k=0;k<W.length;k+=n||W.length) go([...cmd,...W.slice(k,k+(n||W.length))]); }
   if(bad) setStatus(123);
