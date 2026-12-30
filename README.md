@@ -1,4 +1,4 @@
-# rackroom — datacenter operations simulator
+# RackRoom datacenter operations simulator
 
 **[Play it in your browser](https://rakhandhiyafa.github.io/rackroom/)**. Free, no account needed, nothing to install.
 
