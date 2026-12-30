@@ -61,6 +61,7 @@ function load(root, store = {}, hash = '') {
   const ctx = vm.createContext(sandbox);
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
   const ev = code => vm.runInContext(code, ctx);
+  ev("if(typeof CLOUD!=='undefined'){ CLOUD.url=''; CLOUD.key=''; }");   // the tests never depend on the site's own config; account.js sets its own
   const output = () => byId['#output'] = byId['#output'] || new El('div');
   const g = {
     ev, store, errors, output, el: s => document.querySelector(s), files,
